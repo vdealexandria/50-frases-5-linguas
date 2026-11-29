@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>50 frases, cinco línguas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, quiet and literate: a well-set book page for a reader of 66
+   IDEA a printed bilingual edition: generous margins, one column of text, five lines per phrase
+   PICTURE the phrase in five languages, set large, is the only picture
+   COLOUR white paper, near-black ink, grey for secondary text; each language keeps one muted colour, used only on its name
+   TYPE Literata for phrases and headings, Figtree for interface, both a size larger than usual
+   LAYOUT slim list of phrases left, reading column right; on a phone the list folds above */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141416);--ink:light-dark(#1d1d1f,#ececef);--mute:light-dark(#6b6b70,#9d9da5);--line:light-dark(#e7e7ea,#2b2b30);--soft:light-dark(#f5f5f6,#1c1c20);--card:var(--bg);--ok:light-dark(#2e7a4e,#62c68f);--bad:light-dark(#b3261e,#ff8b80);--en:light-dark(#c4364c,#ff8e9e);--es:light-dark(#c97518,#ffb468);--it:light-dark(#22855a,#6fd5a2);--fr:light-dark(#2f55c4,#97b0ff);--de:light-dark(#7a4db0,#c9a9f2);--on:light-dark(#ffffff,#141416)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1480px;margin:0 auto;padding:0 max(2.2vw,16px)}
+.top{border-bottom:1px solid var(--line)}
+.top::before{content:"";display:block;height:6px;background:linear-gradient(90deg,var(--en) 0 20%,var(--es) 20% 40%,var(--it) 40% 60%,var(--fr) 60% 80%,var(--de) 80%)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 32px;align-items:end;padding-top:28px}
+.brand h1{font:500 clamp(28px,3.2vw,36px)/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:0}
+.brand p{margin:4px 0 0;color:var(--mute);font-size:16px}
+.today{display:flex;align-items:center;gap:22px;font-size:15px;color:var(--mute)}
+.tstat{min-width:230px}
+.today b{color:var(--ink);font-weight:600}
+.goal{height:6px;background:var(--line);border-radius:2px;margin:8px 0 4px;overflow:hidden}
+.goal i{display:block;height:100%;background:linear-gradient(90deg,var(--en),var(--es),var(--it),var(--fr),var(--de));border-radius:2px;transition:width .5s}
+nav.tabs{grid-column:1/-1;display:flex;gap:28px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin-top:18px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;color:var(--mute);text-decoration:none;padding:10px 0 14px;font-weight:500;font-size:17px;border-bottom:2px solid transparent}
+nav.tabs a:hover{color:var(--ink)}
+nav.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
+nav.tabs a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+main.wrap{padding-top:44px;padding-bottom:96px}
+.view{display:none}
+.view.on{display:block}
+/* aprender */
+.learn{margin:0 auto}
+.idx{position:fixed;inset:0;z-index:40;background:color-mix(in srgb,var(--ink) 35%,transparent);display:flex;justify-content:center}
+.idx[hidden]{display:none}
+.idx-in{background:var(--bg);width:min(760px,100%);height:100%;overflow:auto;padding:24px max(4vw,18px) 48px}
+.idx-h{display:flex;gap:10px;position:sticky;top:-24px;background:var(--bg);padding:24px 0 14px;margin-top:-24px}
+.idx-h input{flex:1;padding:12px 14px;font:17px Figtree,sans-serif;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.idx details{border-top:1px solid var(--line)}
+.idx summary{padding:14px 2px;font:500 20px Literata,Georgia,serif;cursor:pointer;display:flex;justify-content:space-between;gap:8px;list-style:none}
+.idx summary::-webkit-details-marker{display:none}
+.idx summary span{font:400 14px Figtree,sans-serif;color:var(--mute);white-space:nowrap;align-self:center}
+.idx ol{list-style:none;margin:0;padding:0 0 12px}
+.idx li button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:6px;font-size:16px;line-height:1.45;color:var(--mute)}
+.idx li button.ready{color:var(--ink)}
+.idx li button.cur{background:var(--soft);color:var(--ink);font-weight:600}
+.idx li button:hover{background:var(--soft)}
+.idx li button .n{font-variant-numeric:tabular-nums;color:var(--mute);font-weight:400}
+.idx li button.done .n{color:var(--ok)}
+.kick{color:var(--mute);font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
+.kick .openIdx{color:var(--ink)}
+.kick.bottom{border-bottom:0;border-top:1px solid var(--line);padding:16px 0 0;margin-top:28px}
+.pager{display:flex;gap:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:500;font-size:16px}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.sm{min-height:38px;padding:0 14px;font-size:15px;border:0;color:var(--mute)}
+.btn.sm:hover{color:var(--ink)}
+.btn:focus-visible,.ic:focus-visible,.ch:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn[disabled]{opacity:.4;cursor:default}
+h2.pt{font:400 clamp(30px,3.8vw,44px)/1.25 Literata,Georgia,serif;letter-spacing:-.015em;margin:56px auto 16px;text-wrap:balance;text-align:center;max-width:22em}
+.ptalt{margin:0 auto 40px;text-align:center}
+.ptalt .btn{border:1px solid var(--line);color:var(--mute)}
+.ptalt b{font-weight:500;color:var(--ink)}
+.score{margin:0 0 8px}
+.score{margin:0}
+.row{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 26px 14px;border-radius:18px;background:color-mix(in srgb,var(--c) 8%,var(--bg));margin-bottom:12px}
+.lab{display:inline-block;background:var(--c);color:var(--on);font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px;margin-bottom:10px;letter-spacing:.02em}
+.txt{font:400 clamp(20px,1.9vw,23px)/1.5 Literata,Georgia,serif;max-width:40em;text-wrap:balance}
+.ch{cursor:help;border-radius:3px;background-image:linear-gradient(color-mix(in srgb,var(--c) 35%,transparent),color-mix(in srgb,var(--c) 35%,transparent));background-size:100% 1.5px;background-position:0 92%;background-repeat:no-repeat;transition:background-color .15s}
+.ch:hover,.ch.hl{background-color:color-mix(in srgb,var(--c) 16%,transparent);background-image:linear-gradient(var(--c),var(--c))}
+.ctl{display:flex;gap:2px;justify-content:center;margin-top:6px}
+.ic{width:46px;height:46px;border-radius:50%;border:0;background:none;color:var(--c,var(--mute));display:grid;place-items:center;padding:0}
+.ic:hover{background:color-mix(in srgb,var(--c,var(--ink)) 14%,transparent)}
+.ic.slow{border-radius:999px}
+.ic svg{width:22px;height:22px}
+.ic.slow{font:500 14px Figtree,sans-serif;width:auto;padding:0 10px}
+.ic.live{background:var(--bad);color:#fff}
+.mic{display:none}
+.has-mic .mic{display:grid}
+.alts{font-size:15px;color:var(--mute);margin-top:2px}
+.alts summary{cursor:pointer;width:max-content;margin:0 auto;padding:4px 0;list-style:none}
+.alts summary::-webkit-details-marker{display:none}
+.alts summary::before{content:"+ "}
+.alts[open] summary::before{content:"– "}
+.alts summary:hover{color:var(--c)}
+.alts ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px}
+.alts li button{background:none;border:0;padding:0;font:17px/1.45 Literata,Georgia,serif;color:var(--ink);text-align:left}
+.alts li button:hover{text-decoration:underline;text-underline-offset:3px}
+.micres{font-size:15px;color:var(--mute);margin-top:6px}
+.micres:empty{display:none}
+.playall{display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;padding-top:28px;border-top:1px solid var(--line);margin-bottom:44px;color:var(--mute);font-size:15px}
+.panel{padding:0;margin:0 0 56px}
+.panel h3{font:500 24px/1.25 Literata,Georgia,serif;margin:0 0 6px;letter-spacing:-.01em}
+.panel .sub{color:var(--mute);font-size:16px;margin:0 0 18px}
+.panel p{margin:0 0 14px;max-width:68ch}
+.gt{width:100%;border-collapse:collapse;font-size:16px;margin:10px 0 14px}
+.gt td{padding:10px 8px 10px 0;border-top:1px solid var(--line);vertical-align:top}
+.gt tr:last-child td{border-bottom:1px solid var(--line)}
+.gt td:first-child{font-size:14px;font-weight:600;width:110px;color:var(--c)}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.cur ul{margin:0;padding:0;list-style:none}
+.cur li{margin:0 0 16px;padding-left:18px;position:relative;max-width:68ch}
+.cur li::before{content:"";position:absolute;left:0;top:.75em;width:6px;height:6px;border-radius:50%;background:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-size:15px;min-height:38px;color:var(--ink)}
+.chip:hover{border-color:var(--mute)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.lang{color:var(--mute)}
+.chip.lang.on{background:var(--soft);color:var(--c);border-color:var(--c);font-weight:600}
+.studybar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding-top:28px;border-top:1px solid var(--line)}
+.soon{padding:8px 0;color:var(--mute)}
+.sheetbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 48px}
+.sb{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:18px 20px;display:grid;gap:4px;align-content:start;min-height:110px}
+.sb:hover{border-color:var(--ink);background:var(--soft)}
+.sb b{font:500 19px/1.3 Literata,Georgia,serif}
+.sb span{font-size:14.5px;color:var(--mute);line-height:1.4}
+.sb::after{content:"Abrir";font-size:14px;font-weight:600;margin-top:6px}
+.sheet{align-items:center;padding:24px}
+.sheet-in{background:var(--bg);width:min(760px,100%);max-height:min(86vh,900px);overflow:auto;border-radius:16px;padding:36px clamp(20px,4vw,44px) 32px;position:relative;box-shadow:0 20px 60px rgb(0 0 0/.25)}
+.sheet-in h3{font:500 28px/1.2 Literata,Georgia,serif;margin:0 0 6px;padding-right:80px}
+.sheet-in .sub{color:var(--mute);margin:0 0 20px}
+.sheet-in p{margin:0 0 14px}
+.closeS{position:absolute;top:22px;right:18px}
+.ptl{list-style:none;margin:0;padding:0}
+.ptl li{border-top:1px solid var(--line);padding:14px 0;display:grid;gap:2px}
+.ptl li b{font:400 21px/1.4 Literata,Georgia,serif}
+.ptl li span{color:var(--mute);font-size:15px}
+.lp{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;align-items:start;margin-top:36px}
+.lmain h2.pt{margin:12px auto 56px;font-size:clamp(34px,4.2vw,52px);line-height:1.2;font-weight:500;max-width:20em}
+h2.pt.solo{margin:56px auto 24px}
+.lside{position:sticky;top:20px;display:grid;gap:10px}
+.sideh{font-size:13px;font-weight:700;color:var(--mute);margin:8px 0 2px;letter-spacing:.02em}
+.sb{min-height:0;text-align:left;border:0;border-radius:14px;padding:18px 20px;display:grid;gap:4px;background:var(--t);color:var(--ink);transition:transform .15s,box-shadow .15s}
+.sb:hover{transform:translateY(-1px);box-shadow:0 6px 18px color-mix(in srgb,var(--h) 22%,transparent)}
+.sb b{font:500 20px/1.25 Literata,Georgia,serif;color:var(--h)}
+.sb span{font-size:14.5px;color:var(--mute);line-height:1.4}
+.sb::after{content:"Abrir →";font-size:14px;font-weight:600;color:var(--h);margin-top:4px}
+.sb-gram{--h:var(--fr);--t:color-mix(in srgb,var(--fr) 10%,var(--bg))}
+.sb-comp{--h:var(--it);--t:color-mix(in srgb,var(--it) 10%,var(--bg))}
+.sb-cur{--h:var(--es);--t:color-mix(in srgb,var(--es) 12%,var(--bg))}
+.d5{display:flex;gap:4px;margin-bottom:4px}
+.d5 i{width:10px;height:10px;border-radius:50%}
+.btn.wide{width:100%;justify-content:center}
+.btn.done{color:var(--ok);border-color:var(--ok);opacity:1}
+.hint{text-align:center;color:var(--mute);font-size:15px;margin:18px 0 0}
+.navb{display:inline-flex;align-items:center;gap:10px;border:0;background:none;font-size:16px;font-weight:500;color:var(--ink);padding:4px;min-height:48px}
+.navb .circ{width:40px;height:40px;border-radius:50%;background:var(--es);color:var(--on);display:grid;place-items:center;transition:transform .15s}
+.navb .circ svg{width:20px;height:20px}
+.navb:hover .circ{transform:scale(1.08)}
+.navb[disabled]{opacity:.35;cursor:default}
+.navb[disabled] .circ{transform:none}
+.lastm{display:flex;align-items:center;gap:10px;padding-left:22px;border-left:1px solid var(--line)}
+.lastm svg{width:34px;height:34px;flex:none}
+.lastm span{font-size:13px;color:var(--mute);line-height:1.25}
+.lastm b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+.emo{margin-right:8px;font-size:18px}
+.playing{background:color-mix(in srgb,var(--c,var(--ink)) 16%,transparent)!important;color:var(--c,var(--ink))!important}
+.btn.playing{border-color:var(--c,var(--ink))}
+.heardb{margin-top:6px;color:var(--c,var(--ink))}
+#tip{position:fixed;z-index:50;max-width:360px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:15.5px;line-height:1.5;box-shadow:0 10px 30px rgb(0 0 0/.12);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+#tip.on{opacity:1;transform:none}
+#tip b{font:500 18px Literata,Georgia,serif}
+#tip .g{display:block;margin:2px 0 8px;color:var(--mute)}
+/* treinar */
+.tbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:32px}
+.tbar strong{font-size:15px;font-weight:500;color:var(--mute);margin-right:6px}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1200px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mode:not(.hero){grid-template-columns:minmax(0,1fr);gap:14px;align-content:start}
+.mt{align-content:start}
+.mode{text-align:left;border:0;border-radius:18px;padding:22px 22px 20px;background:color-mix(in srgb,var(--mc) 8%,var(--bg));display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start;transition:transform .15s,box-shadow .15s}
+.mode:hover{transform:translateY(-2px);box-shadow:0 8px 22px color-mix(in srgb,var(--mc) 20%,transparent)}
+.mi{width:64px;height:64px;border-radius:20px;background:color-mix(in srgb,var(--mc) 16%,var(--bg));color:var(--mc);display:grid;place-items:center}
+.mi svg{width:38px;height:38px}
+.mt{display:grid;gap:4px}
+.mt b{font:500 21px/1.25 Literata,Georgia,serif;color:var(--mc)}
+.mt span{color:var(--mute);font-size:15.5px;line-height:1.45}
+.mt em{font-style:normal;font-size:14px;font-weight:600;color:var(--ink);margin-top:4px}
+.mode.hero{grid-column:1/-1;padding:28px 30px;grid-template-columns:84px minmax(0,1fr);align-items:center}
+.mode.hero .mi{width:84px;height:84px;border-radius:26px}
+.mode.hero .mi svg{width:50px;height:50px}
+.mode.hero .mt b{font-size:28px}
+.ex{max-width:760px;margin:0 auto}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:28px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:24px;height:4px;border-radius:2px;background:var(--line)}
+.dots i.ok{background:var(--ok)}
+.dots i.bad{background:var(--bad)}
+.dots i.now{background:var(--ink)}
+.card{padding:0}
+.card .tgt{color:var(--c,var(--ink))}
+.card .q{color:var(--c,var(--mute));font-size:15px;margin:0 0 10px;font-weight:600}
+.card .big{font:400 clamp(24px,2.8vw,32px)/1.35 Literata,Georgia,serif;margin:0 0 20px}
+.card .tgt{font:400 clamp(22px,2.4vw,27px)/1.45 Literata,Georgia,serif;margin:8px 0}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:14px 18px;font:400 19px/1.45 Literata,Georgia,serif;min-height:52px}
+.opt:hover{border-color:var(--mute)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--bg))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--bg))}
+.langopts{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.langopts .opt{font:600 17px Figtree,sans-serif;text-align:center;color:var(--c)}
+.line{min-height:64px;border-bottom:2px solid var(--ink);padding:8px 0;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+.bank{display:flex;flex-wrap:wrap;gap:10px}
+.tok{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 14px;font:400 19px Literata,Georgia,serif;min-height:46px}
+.tok:hover{border-color:var(--mute)}
+.tok.used{visibility:hidden}
+.ans{width:100%;font:400 21px Literata,Georgia,serif;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:10px 0}
+.ans:focus{outline:2px solid var(--ink);outline-offset:1px}
+.fb{margin-top:24px;padding:16px 0 0;border-top:1px solid var(--line)}
+.fb b{display:block;margin-bottom:4px;font-weight:600}
+.fb.ok b{color:var(--ok)}
+.fb.bad b{color:var(--bad)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.rate .btn{justify-content:center}
+.five{display:grid;margin-top:12px}
+.five div{display:grid;grid-template-columns:100px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:10px 0;font:400 20px/1.45 Literata,Georgia,serif}
+.five div b{font:600 14px Figtree,sans-serif;color:var(--c)}
+.empty{padding:20px 0;color:var(--mute)}
+.empty b{display:block;font:500 26px Literata,Georgia,serif;color:var(--ink);margin-bottom:8px}
+/* gramatica */
+.gwrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:56px;align-items:start}
+.glist{display:flex;flex-direction:column;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+.glist button{text-align:left;border:0;background:none;padding:8px 10px;border-radius:6px;font-size:15.5px;display:flex;justify-content:space-between;gap:8px;color:var(--mute)}
+.glist button span{font-size:14px;font-variant-numeric:tabular-nums}
+.glist button.on{background:var(--soft);color:var(--ink);font-weight:600}
+.glist button:hover{color:var(--ink)}
+.gdet h2{font:400 clamp(28px,3.2vw,38px)/1.15 Literata,Georgia,serif;letter-spacing:-.02em;margin:0 0 28px}
+/* progresso */
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-bottom:56px;max-width:none}
+.pgrid .panel{margin:0}
+.pgrid h3{font:500 15px Figtree,sans-serif;color:var(--mute);margin:0}
+.big-n{font:400 clamp(38px,4.5vw,52px)/1.1 Literata,Georgia,serif;margin:6px 0 14px}
+.bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c,var(--ink));border-radius:2px}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}
+.days i{aspect-ratio:1;border-radius:3px;background:var(--line)}
+.days i.on{background:var(--it)}
+.days i.half{background:var(--mute);opacity:.5}
+.pgrid .note{margin-top:10px}
+.lrow{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:16px;align-items:center;padding:10px 0}
+.lrow b{color:var(--c);font-size:15px;font-weight:600}
+.lrow span{font-size:15px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px 28px}
+.medal{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.medal svg{width:40px;height:40px}
+.medal b{display:block;font-size:16px;font-weight:600;line-height:1.3}
+.medal small{color:var(--mute);font-size:14px;line-height:1.35;display:block}
+.medal.off b{color:var(--mute);font-weight:500}
+.mine{display:grid}
+.mine button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:12px 0;font:400 18px/1.4 Literata,Georgia,serif}
+.mine button:hover{color:var(--mute)}
+.ld{display:flex;gap:5px}
+.ld i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--c);background:transparent}
+.ld i.l1{background:color-mix(in srgb,var(--c) 25%,transparent)}
+.ld i.l3{background:color-mix(in srgb,var(--c) 65%,transparent)}
+.ld i.l5{background:var(--c)}
+.legend{font-size:15px;color:var(--mute);margin:0 0 12px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:10px;font-weight:500;opacity:0;transition:.25s;z-index:60;max-width:calc(100vw - 32px);pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.note{font-size:15px;color:var(--mute)}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.gwrap{grid-template-columns:minmax(0,1fr);gap:28px}.glist{position:static;max-height:320px}.pgrid{grid-template-columns:minmax(0,1fr)}.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){.lp{grid-template-columns:minmax(0,1fr);gap:28px}.lside{position:static}}
+@media(max-width:600px){.modes{grid-template-columns:minmax(0,1fr)}.mode.hero{grid-template-columns:64px minmax(0,1fr)}.mode.hero .mi{width:64px;height:64px}.row{padding:18px 14px 10px}body{font-size:16px}.top .wrap{grid-template-columns:minmax(0,1fr)}.today{flex-wrap:wrap;gap:14px}.tstat{min-width:0;flex:1}.lastm{padding-left:0;border:0}nav.tabs{gap:20px}h2.pt{margin-top:32px}.sheetbtns{grid-template-columns:minmax(0,1fr)}.sb{min-height:0}.sheet{padding:0;align-items:flex-end}.sheet-in{border-radius:16px 16px 0 0;max-height:90vh}.kick .openIdx{order:-1;flex-basis:100%}.five div{grid-template-columns:minmax(0,1fr) auto}.five div b{grid-column:1/-1}.lrow{grid-template-columns:80px minmax(0,1fr)}.lrow span{grid-column:1/-1;text-align:left}.rate{grid-template-columns:minmax(0,1fr)}.pgrid{gap:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>50 frases, cinco línguas</h1>
+      <p>O caderno de José Cardoso · inglês, espanhol, italiano, francês e alemão</p>
+    </div>
+    <div class="today"><div class="tstat"><span id="sLine"></span><div class="goal"><i id="gBar"></i></div><small id="sGoal"></small></div><div class="lastm" id="lastM"></div></div>
+    <nav class="tabs" aria-label="Seções">
+      <a href="#aprender" data-v="aprender"><span class="emo">📖</span>Aprender</a>
+      <a href="#treinar" data-v="treinar"><span class="emo">🎯</span>Treinar</a>
+      <a href="#gramatica" data-v="gramatica"><span class="emo">✏️</span>Gramática</a>
+      <a href="#progresso" data-v="progresso"><span class="emo">🏆</span>Progresso</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-aprender">
+    <div class="learn"><div id="phrase"></div></div>
+  </section>
+  <section class="view" id="v-treinar"><div id="train"></div></section>
+  <section class="view" id="v-gramatica"><div class="gwrap"><div class="glist" id="glist"></div><div class="gdet" id="gdet"></div></div></section>
+  <section class="view" id="v-progresso"><div id="prog"></div></section>
+</main>
+<div id="idx" class="idx" hidden><div class="idx-in" role="dialog" aria-modal="true" aria-label="Todas as frases"><div class="idx-h"><input id="q" type="search" placeholder="Buscar entre as 100 frases…" aria-label="Buscar frase"><button class="btn" id="closeIdx">Fechar</button></div><div id="list"></div></div></div>
+<div id="sheet" class="idx sheet" hidden><div class="sheet-in" role="dialog" aria-modal="true"><button class="btn sm closeS" id="closeSheet">Fechar</button><div id="sheetBody"></div></div></div>
+<div id="tip" role="tooltip"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/t1.js"></script>
+<script src="data/t2.js"></script>
+<script src="data/t3.js"></script>
+<script src="data/t4.js"></script>
+<script src="data/t5.js"></script>
+<script src="data/t6.js"></script>
+<script src="data/t7.js"></script>
+<script src="data/t8.js"></script>
+<script src="data/t9.js"></script>
+<script src="data/t10.js"></script>
+<script>
+{
+const LANGS=[{k:"en",n:"Inglês",b:"en-US"},{k:"es",n:"Espanhol",b:"es-ES"},{k:"it",n:"Italiano",b:"it-IT"},{k:"fr",n:"Francês",b:"fr-FR"},{k:"de",n:"Alemão",b:"de-DE"}];
+const LN=Object.fromEntries(LANGS.map(l=>[l.k,l]));
+const THEMES=["Apresentação e línguas","O tempo e o dia a dia","Música","Mistério e mentalistas","Política e mundo","Comida, café e o queijo","Pensamentos e opiniões","Sentimentos e gentilezas","Cidade e viagem","Ditados, memórias e despedidas"];
+const LIST=[
+"Olá, meu nome é José Cardoso, sou de São Paulo. Muito prazer em conhecê-lo.",
+"Estou aprendendo cinco línguas ao mesmo tempo, só pelo prazer de aprender, e às vezes elas se misturam na minha cabeça.",
+"Desculpe, não entendi bem. O senhor poderia repetir um pouco mais devagar?",
+"Em português existe uma palavra sem tradução: saudade, que é sentir falta de algo que nos fez feliz.",
+"Aprender uma língua nova é como abrir uma janela para outra maneira de ver o mundo.",
+"Aqui se fala inglês, espanhol, italiano, francês e alemão, às vezes tudo na mesma frase.",
+"Se eu tivesse começado mais cedo, hoje falaria todas essas línguas sem sotaque.",
+"Vocês falam rápido demais para mim; ainda estou me acostumando com o sotaque.",
+"Ela fala quatro línguas e nunca estudou nenhuma delas na escola.",
+"Quando eu terminar este curso, vou conseguir ler um jornal em cada uma dessas línguas.",
+"Que horas são? Acho que estou atrasado de novo.",
+"O dia está lindo hoje, perfeito para caminhar sem pressa pela cidade.",
+"Parece que vai chover mais tarde, é melhor levar um guarda-chuva.",
+"Hoje estou um pouco cansado, porque dormi mal esta noite.",
+"O tempo passa rápido demais quando estamos fazendo algo de que gostamos.",
+"Acabei de acordar e ainda não tomei café.",
+"Costumo dormir tarde, mas amanhã preciso acordar às seis.",
+"Faz três anos que não tiro férias de verdade.",
+"Enquanto a água fervia, eu lia o jornal e ouvia o rádio.",
+"Domingo passado choveu o dia inteiro, então ficamos em casa vendo filmes.",
+"Eu toco violão e também um pouco de piano, mas nunca tão bem quanto gostaria.",
+"Não existe nada mais elegante do que um bom disco de jazz numa noite tranquila.",
+"A bossa nova nasceu no Rio, e ela conquistou o mundo com uma voz baixa e um violão.",
+"Quando escuto Bach, tenho a impressão de que a música é matemática com alma.",
+"Tenho que praticar piano todos os dias, senão esqueço tudo.",
+"A música é a única língua que todo mundo entende sem precisar estudar.",
+"“Garota de Ipanema” foi composta por Tom Jobim e Vinicius de Moraes em 1962.",
+"Os músicos de jazz improvisam como se estivessem conversando entre si.",
+"Se eu pudesse escolher um único compositor para ouvir pelo resto da vida, escolheria Chopin.",
+"O concerto foi cancelado por causa da chuva, e o público foi embora decepcionado.",
+"Adoro histórias de mistério em que todos são suspeitos e ninguém tem um álibi perfeito.",
+"Desde o começo do filme eu já sabia quem era o assassino.",
+"Um bom detetive presta atenção nos detalhes que todo mundo ignora.",
+"Nós todos desconfiamos do mordomo, mas ele estava na cozinha na hora do crime.",
+"Os mentalistas não leem mentes, eles leem pessoas.",
+"A vítima foi encontrada na biblioteca, e a porta estava trancada por dentro.",
+"Se você prestar atenção, vai perceber que o culpado mentiu desde o início.",
+"O detetive disse que o assassino voltaria à cena do crime.",
+"Ninguém viu nada, ninguém ouviu nada, mas todos sabem de alguma coisa.",
+"Pensa num número de um a dez, mas não me diz qual é.",
+"Na minha opinião, o Trump é completamente maluco.",
+"Política é como futebol: todo mundo acha que entende e ninguém muda de opinião.",
+"Às vezes eu me pergunto por que leio as notícias todas as manhãs.",
+"Os políticos prometem muito antes das eleições e esquecem tudo depois.",
+"A democracia não é perfeita, mas é o melhor sistema que conhecemos.",
+"A nova lei foi aprovada ontem à noite, mas ainda não foi publicada.",
+"Se os políticos lessem mais livros, talvez o mundo fosse um lugar mais sensato.",
+"Eles discutiram durante horas e não chegaram a lugar nenhum.",
+"Eu desconfio de tudo o que leio nas redes sociais, e cada vez mais também dos jornais.",
+"É importante que todos votem, mesmo quando nenhum candidato nos convence.",
+"Eu odeio queijo. Não importa o tipo, a marca ou o país: odeio todos.",
+"Por favor, sem queijo. Não é alergia, é uma questão de princípio.",
+"Eu queria o prato do dia e uma taça de vinho tinto, por favor.",
+"Estava tudo delicioso! A conta, por favor.",
+"Um bom café às sete da manhã resolve quase todos os problemas.",
+"Esta massa foi feita em casa pela avó do dono do restaurante.",
+"Nunca comi uma pizza sem queijo, mas estou disposto a tentar.",
+"Os franceses fazem mais de mil tipos de queijo, o que para mim é um pesadelo.",
+"Se vier queijo no meu prato, vou mandar de volta para a cozinha.",
+"Enquanto vocês escolhem a sobremesa, eu vou pedir mais um café.",
+"Concordo em parte, mas acho que a questão é mais complicada do que parece.",
+"Que interessante! Eu nunca tinha pensado nisso dessa forma.",
+"Quanto mais eu leio, mais percebo o quanto ainda não sei.",
+"Sinceramente, eu não sei. Preciso pensar um pouco mais antes de responder.",
+"Muitas vezes a resposta mais simples é a correta.",
+"Talvez você tenha razão, mas eu prefiro esperar para ver.",
+"Tenho certeza de que, daqui a dez anos, vamos rir de tudo isso.",
+"Duvido que alguém consiga explicar isso em poucas palavras.",
+"Eu teria feito diferente, mas cada um sabe o que faz.",
+"Já li esse livro duas vezes e descubro algo novo a cada leitura.",
+"Muito obrigado a vocês pela ajuda, foram extremamente gentis.",
+"Desculpe o atraso, o trânsito estava terrível.",
+"Fiquei muito feliz com a notícia, fazia tempo que eu não recebia uma tão boa.",
+"Que pena, sinto muito. Espero sinceramente que tudo se resolva.",
+"Sinto saudade das coisas simples, como uma conversa longa sem olhar o relógio.",
+"Não se preocupe, isso acontece com todo mundo.",
+"Ela ficou tão emocionada que não conseguiu dizer uma palavra.",
+"Estou com medo de esquecer tudo o que aprendi.",
+"Se precisar de alguma coisa, é só me avisar.",
+"Nós nos conhecemos há muitos anos e nunca brigamos.",
+"Com licença, o senhor sabe onde fica a estação de metrô mais próxima?",
+"Eu gostaria de dois ingressos para o concerto de hoje à noite, por favor.",
+"Um dia eu vou viajar pela Europa e vou conversar com as pessoas na língua delas.",
+"Esta cidade tem uma história fascinante, cada rua parece guardar um segredo.",
+"Esta igreja foi construída no século XII e nunca foi restaurada.",
+"Vire à direita no segundo semáforo e siga em frente até a praça.",
+"O trem para Veneza está vinte minutos atrasado, como sempre.",
+"Se tivéssemos mais tempo, visitaríamos todos os museus da cidade.",
+"Os turistas tiram fotos de tudo, mas quase não olham para nada.",
+"Quando cheguei ao hotel, percebi que tinha esquecido o passaporte em casa.",
+"A vida é curta demais para beber vinho ruim.",
+"Como se costuma dizer, antes tarde do que nunca.",
+"Não deixe para amanhã o que você pode fazer hoje.",
+"Quem não arrisca não petisca.",
+"Quando eu era criança, passava as tardes ouvindo rádio.",
+"Falar é fácil, difícil é fazer.",
+"O que foi feito não pode ser desfeito.",
+"Foi um prazer conversar com o senhor, espero vê-lo de novo em breve.",
+"Por hoje é só. Até a próxima, e boa sorte com tudo!",
+"Daqui a alguns meses, terei aprendido cem frases em cinco línguas: quinhentas no total!"
+];
+
+/* Anotações: cada trecho é [texto, sentido literal, explicação] ou só pontuação/nome */
+const P={
+1:{
+ alts:[["Oi, eu me chamo José Cardoso, sou de São Paulo. Prazer!","coloquial"],["Oi, eu sou o José, de São Paulo. Prazer!","bem informal"],["É um prazer conhecê-lo.","formal"]],
+ topics:["pessoas","formal","reflexivos","serestar","presente"],
+ L:{
+ en:{c:[["Hello","olá","Neutro, serve para qualquer situação. <i>Hi</i> é mais informal; <i>Good morning</i> e <i>Good afternoon</i>, mais formais."],",",["my name is","meu nome é","A forma padrão de se apresentar. No dia a dia também é muito comum dizer apenas <i>I'm José</i>."],"José Cardoso",",",["I'm from","eu sou de","<i>I'm</i> = <i>I am</i>, contração quase obrigatória na fala. Em inglês o sujeito nunca some: não dá para dizer só <i>am from</i>."],"São Paulo",".",["Nice to meet you","prazer em conhecê-lo","Literalmente “bom te encontrar”. Aqui <i>meet</i> é <b>conhecer pela primeira vez</b>. A resposta padrão é <i>Nice to meet you too</i>."],"."],
+  alts:[["Hi, I'm José Cardoso, from São Paulo. Nice to meet you.","informal"],["Pleased to meet you.","mais formal"],["How do you do?","muito formal, britânico — e não é uma pergunta de verdade"]]},
+ es:{c:[["Hola","olá","O <b>h</b> é sempre mudo em espanhol: diz-se “ola”."],",",["me llamo","me chamo","Do verbo reflexivo <i>llamarse</i>, como o nosso “chamar-se”. O <b>ll</b> soa como um “i” forte (“me iamo”); na Argentina vira “sh” (“me shamo”)."],["José Cardoso","José Cardoso","O <b>j</b> espanhol é raspado na garganta, parecido com o nosso “rr” de “carro”: algo como “Rro-SÉ”."],",",["soy de","sou de","Para dizer de onde se é, usa-se <b>ser</b> (<i>soy</i>), nunca <i>estar</i> — igual ao português."],"São Paulo",".",["Mucho gusto","muito prazer","Literalmente “muito gosto”. É a fórmula mais usada na América Latina. Na Espanha se ouve muito <i>Encantado</i>."],["en conocerlo","em conhecê-lo","<i>Lo</i> = “o senhor”, preso ao verbo como no nosso “conhecê-lo”. Na Espanha muitos dizem <i>conocerle</i>."],"."],
+  alts:[["Hola, soy José, de São Paulo. ¡Mucho gusto!","informal"],["Encantado de conocerlo.","comum na Espanha; mulher diz “encantada”"],["Mi nombre es José Cardoso.","mais formal"]]},
+ it:{c:[["Buongiorno","bom dia","Usado de manhã até o começo da tarde. <i>Salve</i> é neutro e seguro a qualquer hora; <i>Ciao</i>, só entre amigos."],",",["mi chiamo","me chamo","De <i>chiamarsi</i>. Atenção: em italiano <b>ch</b> soa como “k”: “mi kiámo”."],"José Cardoso",",",["sono di","sou de","<i>Sono</i> é “eu sou” — e também “eles são”! O contexto desfaz a dúvida. Para a cidade de origem, usa-se <i>di</i>: <i>sono di Roma</i>."],["San Paolo","São Paulo","Os italianos traduzem o nome da cidade: <b>San Paolo</b>."],".",["Piacere","prazer","Sozinho, <i>Piacere!</i> é o jeito mais comum de dizer “muito prazer” ao apertar a mão."],["di conoscerla","de conhecê-la","<i>La</i> é o pronome do tratamento formal <i>Lei</i>, que é gramaticalmente <b>feminino</b> — usa-se mesmo falando com um homem."],"."],
+  alts:[["Ciao, sono José, di San Paolo. Piacere!","informal"],["Molto lieto.","formal; mulher diz “molto lieta”"],["Salve, mi chiamo José.","neutro, a qualquer hora"]]},
+ fr:{c:[["Bonjour","bom dia","Vale o dia inteiro, até o fim da tarde (depois, <i>Bonsoir</i>). Na França, entrar numa loja sem dizer <i>Bonjour</i> é falta de educação."],",",["je m'appelle","eu me chamo","De <i>s'appeler</i>. O <i>me</i> perde o “e” antes de vogal: <i>m'appelle</i>. Pronuncia-se “je ma-PÉL”."],"José Cardoso",",",["je viens de","eu venho de","O francês prefere “vir de” (<i>venir de</i>) para dizer a origem. <i>Je suis de São Paulo</i> também existe, mas soa menos natural."],"São Paulo",".",["Enchanté","encantado","Literalmente “encantado”. A mulher escreve <i>enchantée</i>, mas a pronúncia é a mesma. Sozinho já basta."],["de faire votre connaissance","de fazer seu conhecimento","Literalmente “de fazer o seu conhecimento”. <i>Votre</i> é o possessivo do <i>vous</i> formal; com amigos seria <i>ta connaissance</i>."],"."],
+  alts:[["Salut, moi c'est José, de São Paulo.","informal: “moi c'est” = “eu sou”"],["Enchanté.","curto e muito comum"],["Je suis de São Paulo.","também correto"]]},
+ de:{c:[["Guten Tag","bom dia","Literalmente “bom dia”, usado do fim da manhã ao fim da tarde. De manhã cedo: <i>Guten Morgen</i>. No sul da Alemanha e na Áustria: <i>Grüß Gott</i>."],",",["ich heiße","eu me chamo","De <i>heißen</i> (chamar-se), que <b>não</b> é reflexivo: não leva o “me”. O <b>ß</b> soa como “ss”."],"José Cardoso",",",["ich komme aus","eu venho de","Como o francês, o alemão diz a origem com “vir”: <i>kommen aus</i>. <i>Aus</i> significa “de dentro de”."],"São Paulo",".",["Freut mich","me alegra","Versão curta de <i>Es freut mich</i>, “isso me alegra”. É o “muito prazer” padrão."],",",["Sie","o senhor","Tratamento formal. Sempre com maiúscula: <i>sie</i> minúsculo significa “ela” ou “eles”."],["kennenzulernen","conhecer","De <i>kennenlernen</i>, literalmente “aprender a conhecer”. O <i>zu</i> (“para”) entra <b>no meio</b> da palavra: kennen-<b>zu</b>-lernen."],"."],
+  alts:[["Hallo, ich bin José, aus São Paulo.","informal"],["Angenehm.","formal e curto: “agradável”"],["Mein Name ist José Cardoso.","mais formal"]]}
+ },
+ gram:{t:"Apresentar-se: chamar-se, dizer a origem, escolher a formalidade",h:"<p>Três ferramentas básicas numa frase só: dizer o nome, dizer de onde você é e escolher o grau de formalidade.</p><p><b>1. O nome.</b> Quatro das cinco línguas usam um verbo do tipo “chamar-se”: <i>me llamo</i>, <i>mi chiamo</i>, <i>je m'appelle</i>, <i>ich heiße</i>. Em espanhol, italiano e francês ele é <b>reflexivo</b> (leva o “me”), como em português. O inglês prefere “meu nome é”.</p><p><b>2. A origem.</b> Espanhol e italiano usam <b>ser</b> (<i>soy de</i>, <i>sono di</i>), como nós. Francês e alemão preferem <b>vir</b> (<i>je viens de</i>, <i>ich komme aus</i>). O inglês fica no meio: <i>I'm from</i>.</p><p><b>3. A formalidade.</b> Quatro línguas têm um “o senhor” gramatical, que muda o verbo e os pronomes. Só o inglês usa <i>you</i> para todo mundo:</p>",
+  tbl:{en:"you — para todos",es:"tú (amigo) · usted (o senhor)",it:"tu (amigo) · Lei (o senhor)",fr:"tu (amigo) · vous (o senhor)",de:"du (amigo) · Sie (o senhor)"}},
+ comp:{t:"“Muito prazer” em cinco imagens",rows:{en:"<i>Nice to meet you</i> — “bom te encontrar”",es:"<i>Mucho gusto</i> — “muito gosto”",it:"<i>Piacere</i> — “prazer”",fr:"<i>Enchanté</i> — “encantado”",de:"<i>Freut mich</i> — “me alegra”"},foot:"Repare como a frase toda é parecida, mas cada língua escolheu uma sensação diferente para o encontro."},
+ cur:["<b>Hello</b> virou saudação por causa do telefone: Thomas Edison defendia atender com “hello”, e Graham Bell preferia “ahoy”, de marinheiro. Edison venceu.","<b>Ciao</b> vem do dialeto de Veneza: <i>s-ciào vostro</i>, “seu escravo”, um jeito exagerado de dizer “às suas ordens”.","O <b>Lei</b> italiano significa literalmente “ela”: vem de expressões como “Vossa Senhoria”, que são femininas. Por isso se diz <i>conoscerla</i> até para um homem.","O alemão escreve <b>todos os substantivos com maiúscula</b>: <i>Tag</i>, <i>Name</i>. É o único dos cinco que faz isso."],
+ tr:[{q:"Troque o sujeito para <b>ele</b>",pt:"Ele se chama José.",a:{en:["His name is José.","He is called José.","He's called José."],es:["Se llama José.","Él se llama José."],it:["Si chiama José.","Lui si chiama José."],fr:["Il s'appelle José."],de:["Er heißt José."]}},
+     {q:"Troque o sujeito para <b>nós</b>",pt:"Nós somos de São Paulo.",a:{en:["We are from São Paulo.","We're from São Paulo."],es:["Somos de São Paulo.","Nosotros somos de São Paulo."],it:["Siamo di San Paolo.","Noi siamo di San Paolo."],fr:["Nous venons de São Paulo.","Nous sommes de São Paulo.","On vient de São Paulo."],de:["Wir kommen aus São Paulo."]}}]
+},
+24:{
+ alts:[["Toda vez que ouço Bach, sinto que a música é matemática com alma.","coloquial"],["Quando eu escuto Bach, parece que a música é matemática com alma.","bem natural na fala"]],
+ topics:["subordinadas","subjuntivo","artigos","ordem","presente"],
+ L:{
+ en:{c:[["When","quando","Aqui significa “toda vez que”. <i>Whenever</i> deixaria isso ainda mais claro."],["I listen to","eu escuto","<i>Listen</i> exige <b>to</b> antes do que se escuta: <i>listen to Bach</i>. Já <i>hear</i> é ouvir sem intenção. O <b>t</b> de <i>listen</i> é mudo: “LÍ-sen”."],"Bach",",",["I get the feeling","tenho a sensação","Literalmente “eu pego a sensação”. <i>Get</i> é o verbo-coringa do inglês. <i>I have the impression</i> existe, mas soa bem mais formal."],["that","de que","Pode até sumir: <i>I get the feeling music is…</i> O inglês adora omitir o <i>that</i>."],["music","a música","<b>Sem artigo!</b> Em inglês, quando se fala de algo em geral, não se usa <i>the</i>: <i>music</i>, e não <i>the music</i>."],["is","é",""],["mathematics","matemática","Também sem artigo, pelo mesmo motivo. Apesar do “s”, é singular: <i>mathematics is</i>. No dia a dia: <i>math</i> (EUA) ou <i>maths</i> (Reino Unido)."],["with a soul","com alma","O inglês pede o artigo aqui: “com <b>uma</b> alma”."],"."],
+  alts:[["Whenever I listen to Bach, I feel that music is mathematics with a soul.","“toda vez que”"],["When I listen to Bach, I have the impression that music is mathematics with a soul.","mais formal"]]},
+ es:{c:[["Cuando","quando",""],["escucho","escuto","Sem sujeito: a terminação <b>-o</b> já diz que é “eu”, como no português."],["a Bach","Bach","O <b>“a” pessoal</b>: em espanhol, quando o objeto é uma pessoa, coloca-se <i>a</i> antes dela. <i>Escucho a Bach</i> trata o compositor como pessoa."],",",["tengo la impresión","tenho a impressão","Igualzinho ao português. E depois dele vem o <b>indicativo</b> (<i>es</i>), não o subjuntivo."],["de que","de que","Como em português. Tirar o <i>de</i> aqui é um erro comum, que os gramáticos chamam de <i>queísmo</i>."],["la música","a música","Com artigo, como em português. Espanhol, italiano e francês usam o artigo para ideias gerais; inglês e alemão, não."],["es","é",""],["matemática","matemática","Na Espanha se usa muito o plural, <i>las matemáticas</i>; na América Latina, o singular é comum."],["con alma","com alma",""],"."],
+  alts:[["Cada vez que escucho a Bach, siento que la música es matemática con alma.","“cada vez que”"],["Cuando oigo a Bach…","“oír” é ouvir, sem atenção especial"]]},
+ it:{c:[["Quando","quando",""],["ascolto","escuto","<i>Ascoltare</i> é escutar com atenção; <i>sentire</i> é ouvir (e também sentir)."],"Bach",",",["ho l'impressione","tenho a impressão","<i>Ho</i> = eu tenho. O <b>h</b> não se pronuncia: diz-se “ó”. Ele existe só para distinguir <i>ho</i> (tenho) de <i>o</i> (ou)."],["che","que","Sem o “de”: em italiano é só <i>che</i>, pronunciado “kê”."],["la musica","a música","Sílaba forte no começo: <b>MÚ</b>-si-ca, como em português."],["sia","seja","<b>Subjuntivo!</b> Depois de “ter a impressão”, “achar”, “acreditar”, o italiano pede o subjuntivo: <i>sia</i> (seja), e não <i>è</i> (é). O espanhol e o francês, aqui, usam o indicativo."],["matematica","matemática",""],["con un'anima","com uma alma","<i>Anima</i> é a palavra latina original para “alma” — dela vêm “animal” e “animar”."],"."],
+  alts:[["Ogni volta che ascolto Bach…","“toda vez que”"],["Ascoltando Bach, ho la sensazione che la musica sia matematica con un'anima.","com gerúndio: “escutando Bach”"]]},
+ fr:{c:[["Quand","quando","O <b>d</b> final é mudo: “kã”. Antes de vogal vira som de “t”: <i>quand il</i> soa “kã-til”."],["j'écoute","eu escuto","<i>Je</i> perde o “e” antes de vogal. <i>Écouter</i> = escutar; <i>entendre</i> = ouvir (falso amigo: não é “entender”!)."],"Bach",",",["j'ai l'impression","tenho a impressão","<i>J'ai</i> = eu tenho, do verbo <i>avoir</i>. Duas elisões seguidas: <i>je ai</i> → <i>j'ai</i>, <i>la impression</i> → <i>l'impression</i>."],["que","que","Sem o “de”, como em italiano. Mas aqui o francês usa o indicativo, ao contrário do italiano."],["la musique","a música","Primeiro o tema, depois o comentário: é uma estrutura muito francesa."],",",["ce sont","são","Literalmente “isso são”. O francês retoma o assunto com <i>ce</i>; como <i>mathématiques</i> é plural, usa-se <i>ce sont</i> e não <i>c'est</i>."],["des mathématiques","matemáticas","Em francês, matemática é <b>sempre plural</b>: <i>les mathématiques</i>, ou <i>les maths</i>. O <i>des</i> é um artigo indefinido plural que o português não tem."],["avec une âme","com uma alma","O acento circunflexo de <i>âme</i> marca uma letra que sumiu: em francês antigo era <i>anme</i>."],"."],
+  alts:[["Quand j'écoute du Bach…","“du Bach” = a música de Bach, “um pouco de Bach”"],["…j'ai l'impression que la musique est une mathématique qui a une âme.","mais literário"]]},
+ de:{c:[["Wenn","quando","<i>Wenn</i> é “quando” para coisas que se repetem ou para o presente. Para um fato único no passado, o alemão usa <i>als</i>."],["ich Bach höre","eu escuto Bach","Repare: o verbo <i>höre</i> foi para o <b>final</b>. Em orações subordinadas (com <i>wenn</i>, <i>dass</i>, <i>weil</i>), o verbo conjugado sempre vai para o fim."],",",["habe ich","tenho eu","Inversão! Na oração principal, o verbo precisa ser o <b>segundo elemento</b>. Como a oração com <i>wenn</i> já ocupou o primeiro lugar, o verbo vem logo depois e o sujeito passa para trás."],["den Eindruck","a impressão","<i>Der Eindruck</i>: <i>ein</i> (em) + <i>Druck</i> (pressão). Vira <i>den</i> porque é objeto direto (caso acusativo)."],",",["dass","que","Abre outra subordinada. Em alemão, há sempre vírgula antes de <i>dass</i>."],["Musik","música","Sem artigo, como no inglês, porque é a música em geral."],["Mathematik","matemática","Feminino: <i>die Mathematik</i>. A sílaba forte é a última: ma-te-ma-<b>TIK</b>."],["mit Seele","com alma",""],["ist","é","De novo o verbo no <b>final</b>, por causa do <i>dass</i>. Palavra por palavra: “que música matemática com alma é”."],"."],
+  alts:[["Immer wenn ich Bach höre…","“sempre que”"],["…kommt es mir vor, als wäre Musik Mathematik mit Seele.","“parece-me como se fosse”, com o subjuntivo alemão"]]}
+ },
+ gram:{t:"Juntando ideias: orações com “quando” e “que”",h:"<p>Esta frase ensina a juntar duas ideias numa só: uma oração de tempo (“quando escuto Bach”) e uma de opinião (“de que a música é…”). É o passo que leva de frases simples a frases de verdade.</p><p><b>1. O verbo no fim, em alemão.</b> Em orações que começam com <i>wenn</i> ou <i>dass</i>, o verbo conjugado vai para o final: <i>wenn ich Bach <b>höre</b></i>, <i>dass Musik Mathematik mit Seele <b>ist</b></i>. E a oração principal inverte: <i><b>habe ich</b></i>.</p><p><b>2. Indicativo ou subjuntivo?</b> Depois de “tenho a impressão de que”, o italiano pede o subjuntivo (<i>sia</i>). Espanhol e francês usam o indicativo, como o português.</p><p><b>3. Artigo nas ideias gerais.</b> Espanhol, italiano e francês dizem “a música”, como nós; inglês e alemão dizem só “música”.</p><p><b>4. Escutar × ouvir.</b> Quase todas separam ouvir com atenção de simplesmente ouvir:</p>",
+  tbl:{en:"listen (escutar) · hear (ouvir)",es:"escuchar · oír",it:"ascoltare · sentire",fr:"écouter · entendre",de:"zuhören · hören (para música, “hören” serve)"}},
+ comp:{t:"“Tenho a impressão de que…” nas cinco",rows:{en:"<i>I get the feeling that…</i> — sem “de”, e o <i>that</i> pode sumir",es:"<i>tengo la impresión de que…</i> — igual ao português",it:"<i>ho l'impressione che…</i> + subjuntivo",fr:"<i>j'ai l'impression que…</i> — sem “de”",de:"<i>ich habe den Eindruck, dass…</i> — verbo no fim"}},
+ cur:["<b>Bach</b> em alemão significa “riacho”. Conta-se que Beethoven brincou: “Não riacho, mar deveria ser o nome dele” (<i>Nicht Bach, Meer sollte er heißen</i>).","<b>Música</b> vem do grego <i>mousikē</i>, “a arte das Musas”. A mesma origem está em “museu”.","<b>Matemática</b> vem do grego <i>máthēma</i>, que significa simplesmente “o que se aprende”.","<b>Eindruck</b> (impressão) é literalmente “pressão para dentro”, a mesma imagem do latim <i>impressio</i>: o alemão copiou a ideia peça por peça."],
+ tr:[{q:"Troque o sujeito para <b>nós</b>",pt:"Quando nós escutamos Bach…",a:{en:["When we listen to Bach"],es:["Cuando escuchamos a Bach","Cuando nosotros escuchamos a Bach"],it:["Quando ascoltiamo Bach","Quando noi ascoltiamo Bach"],fr:["Quand nous écoutons Bach","Quand on écoute Bach"],de:["Wenn wir Bach hören"]}},
+     {q:"Troque o sujeito para <b>ela</b>",pt:"Ela tem a impressão de que a música é matemática.",a:{en:["She gets the feeling that music is mathematics.","She gets the feeling music is mathematics.","She has the impression that music is mathematics."],es:["Tiene la impresión de que la música es matemática.","Ella tiene la impresión de que la música es matemática."],it:["Ha l'impressione che la musica sia matematica.","Lei ha l'impressione che la musica sia matematica."],fr:["Elle a l'impression que la musique, ce sont des mathématiques."],de:["Sie hat den Eindruck, dass Musik Mathematik ist."]}}]
+},
+36:{
+ alts:[["Encontraram a vítima na biblioteca, e a porta estava trancada por dentro.","voz ativa, mais comum na fala"],["A vítima foi achada na biblioteca…","coloquial: “achar” = encontrar"]],
+ topics:["passiva","serestar","imperfeito","artigos","ordem","seimpessoal"],
+ L:{
+ en:{c:[["The victim","a vítima","Em inglês, <i>victim</i> não tem gênero. Em português, espanhol, italiano e francês, “vítima” é sempre feminino — mesmo quando é um homem."],["was found","foi encontrada","<b>Voz passiva</b>: <i>was</i> (foi) + particípio <i>found</i>. O verbo é irregular: <i>find – found – found</i>."],["in the library","na biblioteca","<b>Falso amigo!</b> <i>Library</i> é biblioteca. Livraria é <i>bookstore</i> (EUA) ou <i>bookshop</i> (Reino Unido)."],",",["and","e",""],["the door","a porta",""],["was locked","estava trancada","O mesmo <i>was</i> do “foi encontrada”: o inglês usa <i>was</i> tanto para a ação (foi) quanto para o estado (estava). Só o contexto diferencia."],["from the inside","por dentro","Literalmente “a partir do lado de dentro”."],"."],
+  alts:[["They found the victim in the library, and the door was locked from the inside.","ativa, com “they” indeterminado"],["…in a room locked from the inside.","“num quarto trancado por dentro”"]]},
+ es:{c:[["La víctima","a vítima","Feminino, como em português, mesmo quando é um homem."],["fue encontrada","foi encontrada","Voz passiva com <i>ser</i>: <i>fue</i> + particípio no feminino. Soa jornalística; na fala o espanhol prefere <i>encontraron a la víctima</i>."],["en la biblioteca","na biblioteca","Cuidado com <i>librería</i>: em espanhol significa livraria. Biblioteca é <i>biblioteca</i>, como em português."],",",["y","e","Antes de palavra que começa com som de “i”, <i>y</i> vira <i>e</i>: <i>padre e hijo</i>."],["la puerta","a porta",""],["estaba cerrada","estava fechada","<b>Estado</b>, com <i>estar</i>, exatamente como em português: <i>fue</i> = ação, <i>estaba</i> = estado. Para deixar claro que era com chave: <i>cerrada con llave</i>."],["por dentro","por dentro","Idêntico ao português."],"."],
+  alts:[["Encontraron a la víctima en la biblioteca…","ativa, a forma mais natural na fala"],["Se encontró a la víctima en la biblioteca…","com “se”, estilo de notícia"]]},
+ it:{c:[["La vittima","a vítima","Feminino também em italiano. Repare no <b>tt</b>: as consoantes dobradas italianas são pronunciadas de verdade, com uma pequena pausa."],["è stata trovata","foi encontrada","<b>Voz passiva</b> no passado: <i>è stata</i> (foi) + <i>trovata</i>. Tudo concorda no feminino: <i>stat<b>a</b> trovat<b>a</b></i>."],["in biblioteca","na biblioteca","Com cômodos e lugares do dia a dia, o italiano dispensa o artigo: <i>in cucina</i>, <i>in ufficio</i>, <i>in biblioteca</i>."],",",["e","e",""],["la porta","a porta",""],["era chiusa","estava fechada","<b>Estado</b>: <i>era</i> (estava) + particípio. Para “trancada”: <i>chiusa a chiave</i>, “fechada a chave”."],["dall'interno","por dentro","Literalmente “do interior”: <i>da</i> + <i>l'interno</i>."],"."],
+  alts:[["Hanno trovato la vittima in biblioteca…","ativa: “encontraram”"],["La vittima venne trovata in biblioteca…","passiva com “venire”, estilo narrativo"]]},
+ fr:{c:[["La victime","a vítima","Feminino, sempre, como em português."],["a été retrouvée","foi encontrada","<b>Voz passiva</b> no passado: <i>a été</i> (foi) + particípio concordando no feminino (<i>retrouvé<b>e</b></i>). Para corpos e objetos perdidos, o francês prefere <i>retrouver</i> (reencontrar) a <i>trouver</i>."],["dans la bibliothèque","na biblioteca","<b>Falso amigo:</b> <i>librairie</i> é livraria; <i>bibliothèque</i> é biblioteca, e também a estante de livros."],",",["et","e","O <b>t</b> é mudo: “ê”. E nunca se liga com a palavra seguinte."],["la porte","a porta",""],["était fermée","estava fechada","<b>Estado</b>, no imperfeito: <i>était</i>. Para “trancada”: <i>fermée à clé</i>."],["de l'intérieur","por dentro","Literalmente “do interior”."],"."],
+  alts:[["On a retrouvé la victime dans la bibliothèque…","com “on”, sujeito indeterminado, muito comum"],["…et la porte était fermée à clé de l'intérieur.","“trancada a chave”"]]},
+ de:{c:[["Das Opfer","a vítima","<b>Neutro</b> em alemão: <i>das Opfer</i>. A palavra também significa “sacrifício”."],["wurde","foi","<b>Passiva de ação</b>: o verbo <i>werden</i> no passado. O particípio (<i>gefunden</i>) vai lá para o final."],["in der Bibliothek","na biblioteca",""],["gefunden","encontrada","Particípio de <i>finden</i>, no <b>final</b> da oração. Parecido com o inglês <i>found</i>: as duas línguas são primas."],["und","e",""],["die Tür","a porta",""],["war","estava","<b>Passiva de estado</b>: o verbo <i>sein</i> (<i>war</i>). O alemão separa “foi” (<i>wurde</i>) e “estava” (<i>war</i>), exatamente como o português."],["von innen","por dentro","<i>Von</i> = de, <i>innen</i> = dentro."],["abgeschlossen","trancada","Particípio de <i>abschließen</i> (trancar), de novo no final."],"."],
+  alts:[["Man hat das Opfer in der Bibliothek gefunden…","com “man”, sujeito indeterminado"],["…und die Tür war von innen verschlossen.","“verschlossen”: fechada, trancada"]]}
+ },
+ gram:{t:"Voz passiva: “foi encontrada” (ação) × “estava trancada” (estado)",h:"<p>A voz passiva põe em destaque quem <b>sofre</b> a ação (a vítima), e não quem a pratica. É a voz das notícias, dos relatórios e dos romances policiais.</p><p><b>Ativa × passiva.</b> Ativa: “O detetive encontrou a vítima.” Passiva: “A vítima foi encontrada (pelo detetive).”</p><p><b>Ação × estado.</b> O português separa “foi encontrada” (algo aconteceu) de “estava trancada” (uma situação). Espanhol (<i>fue / estaba</i>), italiano (<i>è stata / era</i>) e francês (<i>a été / était</i>) fazem o mesmo. O alemão tem dois verbos diferentes: <i>wurde</i> para a ação e <i>war</i> para o estado. Só o inglês usa <i>was</i> para os dois.</p><p><b>Concordância.</b> Nas línguas latinas o particípio concorda com o sujeito: encontrad<b>a</b>, trovat<b>a</b>, retrouvé<b>e</b>. Inglês e alemão não mudam.</p><p><b>Na fala</b>, todas preferem uma ativa com sujeito indeterminado:</p>",
+  tbl:{en:"they found the victim",es:"encontraron a la víctima",it:"hanno trovato la vittima",fr:"on a retrouvé la victime",de:"man hat das Opfer gefunden"}},
+ comp:{t:"Como cada língua monta “foi encontrada”",rows:{en:"<i>was found</i> — <i>be</i> + particípio",es:"<i>fue encontrada</i> — <i>ser</i> + particípio",it:"<i>è stata trovata</i> — <i>essere</i> (ou <i>venire</i>) + particípio",fr:"<i>a été retrouvée</i> — <i>être</i> + particípio",de:"<i>wurde … gefunden</i> — <i>werden</i> + particípio no fim"}},
+ cur:["<b>Biblioteca</b> vem do grego <i>biblion</i> (livro) + <i>thēkē</i> (caixa, depósito). O mesmo <i>thēkē</i> está em “discoteca” e “pinacoteca”.","<b>Library</b> vem do latim <i>liber</i>, “livro” — palavra que antes designava a casca interna das árvores, onde se escrevia.","O mistério do quarto trancado é um gênero com nome próprio: <i>locked room mystery</i>, <i>mystère de la chambre close</i>. Um dos primeiros é <i>Os Assassinatos da Rua Morgue</i>, de Edgar Allan Poe (1841).","<b>Vítima</b> vem do latim <i>victima</i>, o animal oferecido em sacrifício. O alemão <i>Opfer</i> também significa “sacrifício”: as duas palavras guardaram a mesma ideia."],
+ tr:[{q:"Passe para a <b>voz ativa</b>",pt:"O detetive encontrou a vítima.",a:{en:["The detective found the victim."],es:["El detective encontró a la víctima."],it:["Il detective ha trovato la vittima.","L'investigatore ha trovato la vittima.","Il detective trovò la vittima."],fr:["Le détective a retrouvé la victime.","Le détective a trouvé la victime."],de:["Der Detektiv hat das Opfer gefunden.","Der Detektiv fand das Opfer."]}},
+     {q:"Passe para o <b>plural</b>",pt:"As vítimas foram encontradas.",a:{en:["The victims were found."],es:["Las víctimas fueron encontradas."],it:["Le vittime sono state trovate."],fr:["Les victimes ont été retrouvées.","Les victimes ont été trouvées."],de:["Die Opfer wurden gefunden."]}}]
+},
+52:{
+ alts:[["Sem queijo, por favor. Não é alergia, é questão de princípio mesmo.","coloquial"],["Pode tirar o queijo? Não é alergia, é princípio.","bem informal"]],
+ topics:["negacao","presente","artigos","ordem"],
+ L:{
+ en:{c:[["No cheese","sem queijo","Num pedido, o inglês diz <i>no cheese</i> (“nenhum queijo”). <i>Without cheese</i> também está certo, mas é menos comum."],",",["please","por favor","Vem de <i>if you please</i>, “se lhe agrada” — a mesma ideia do francês <i>s'il vous plaît</i>."],".",["It's not","não é","<i>It's</i> = <i>it is</i>. O inglês precisa de um sujeito, nem que seja o <i>it</i>, que aqui não significa nada."],["an allergy","uma alergia","<i>An</i> em vez de <i>a</i> antes de som de vogal. Sílaba forte no começo: “Á-ler-dji”."],",",["it's","é",""],["a matter of principle","uma questão de princípio","<i>Matter</i> = assunto, questão. Também se diz <i>it's the principle of the thing</i>, bem coloquial."],"."],
+  alts:[["Hold the cheese, please.","coloquial americano de restaurante: “segura o queijo”"],["Without cheese, please.","também correto"]]},
+ es:{c:[["Sin queso","sem queijo","<i>Queso</i> e “queijo” vêm do mesmo latim, <i>caseus</i>."],",",["por favor","por favor","Igual ao português!"],".",["No es","não é","Para negar, basta <i>no</i> antes do verbo, como em português."],["alergia","alergia","Sem artigo, como em português. O <b>g</b> antes de “i” é raspado, como o <i>j</i>: “a-ler-RRÍ-a”."],",",["es","é",""],["una cuestión de principios","uma questão de princípios","Curiosidade: em espanhol a expressão vai no <b>plural</b>, <i>de principios</i>."],"."],
+  alts:[["No es alergia, sino una cuestión de principios.","com “sino”, o “e sim” espanhol"],["Sin queso, por favor.","curto"]]},
+ it:{c:[["Senza formaggio","sem queijo","<i>Formaggio</i> vem de <i>forma</i>: era o queijo feito numa fôrma. Já o português e o espanhol herdaram o latim <i>caseus</i>."],",",["per favore","por favor",""],".",["Non è","não é","<i>Non</i> antes do verbo nega. <i>È</i> com acento é “é”; sem acento, <i>e</i> é “e”."],["un'allergia","uma alergia","Em italiano o artigo é obrigatório aqui. Sílaba forte: al-ler-<b>DJÍ</b>-a."],",",["è","é",""],["una questione di principio","uma questão de princípio","Singular, como em português. O <b>c</b> de <i>principio</i> soa “tch”: prin-<b>TCHÍ</b>-pio."],"."],
+  alts:[["Niente formaggio, per favore.","“nada de queijo”, muito comum em pedidos"],["Non sono allergico, è una questione di principio.","“não sou alérgico”"]]},
+ fr:{c:[["Sans fromage","sem queijo","<i>Fromage</i> vem de <i>formage</i> — o queijo feito na fôrma, como o italiano <i>formaggio</i>. Com o tempo, as letras trocaram de lugar."],",",["s'il vous plaît","por favor","Literalmente “se isso lhe agrada”. Com amigos: <i>s'il te plaît</i>. Em mensagens, abrevia-se <i>svp</i>."],".",["Ce n'est pas","não é","Negação em <b>duas peças</b>: <i>ne … pas</i>, em volta do verbo. Na fala, o <i>ne</i> costuma sumir: <i>c'est pas</i>."],["une allergie","uma alergia","O <b>g</b> antes de “i” soa como o nosso “j”: “a-lér-JÍ”."],",",["c'est","é","<i>Ce</i> + <i>est</i> = “isso é”, a forma mais comum de apresentar algo em francês."],["une question de principe","uma questão de princípio","Em francês é <i>principe</i>. E <i>question</i> se pronuncia “kés-TIÕ”."],"."],
+  alts:[["Pas de fromage, merci.","“nada de queijo, obrigado”"],["Sans fromage, s'il te plaît.","informal, com “tu”"]]},
+ de:{c:[["Ohne Käse","sem queijo","<i>Käse</i> vem do latim <i>caseus</i>, como “queijo”. O <b>ä</b> soa como um “é” aberto: “KÉ-ze”."],",",["bitte","por favor","Palavra-coringa: “por favor”, “de nada” e “como?” (<i>Bitte?</i>, quando não se entendeu)."],".",["Das ist keine Allergie","isso não é alergia","Para negar um <b>substantivo</b>, o alemão usa <i>kein/keine</i> (“nenhum/nenhuma”), e não <i>nicht</i>. Literalmente: “isso é nenhuma alergia”. O <b>g</b> é duro: a-ler-<b>GUÍ</b>."],",",["sondern","e sim","Depois de uma negação, o “mas sim” é <i>sondern</i>, e não <i>aber</i>. O espanhol faz a mesma distinção com <i>sino</i>."],["eine Frage des Prinzips","uma questão de princípio","Literalmente “uma questão do princípio”: <i>des Prinzips</i> está no <b>genitivo</b>, o caso da posse."],"."],
+  alts:[["Bitte ohne Käse.","ordem mais comum num pedido"],["Das ist Prinzipsache.","“questão de princípio” numa palavra só"]]}
+ },
+ gram:{t:"Negação: cinco jeitos de dizer “não”",h:"<p>Como negar e como dizer “sem”. Parece simples, mas é aqui que cada língua mostra sua personalidade.</p><p><b>Espanhol e italiano</b> funcionam como o português: <i>no</i> / <i>non</i> antes do verbo.</p><p><b>Francês:</b> negação em duas peças, <i>ne … pas</i>, abraçando o verbo: <i>ce <b>n'</b>est <b>pas</b></i>. Na conversa, o <i>ne</i> muitas vezes cai.</p><p><b>Inglês:</b> <i>not</i> depois de <i>is</i>. Com outros verbos, precisa do auxiliar <i>do</i>: <i>I <b>don't</b> eat cheese</i>.</p><p><b>Alemão:</b> tem duas negações. <i>Nicht</i> nega verbos e frases; <i>kein</i> nega substantivos: <i>Ich esse <b>keinen</b> Käse</i> (“eu como nenhum queijo”).</p><p><b>“Não é X, e sim Y”.</b> Espanhol e alemão têm uma palavra só para esse “e sim”: <i>sino</i> e <i>sondern</i>. Resumo da negação:</p>",
+  tbl:{en:"not · I don't eat",es:"no · no como",it:"non · non mangio",fr:"ne … pas · je ne mange pas",de:"nicht · kein (para substantivos)"}},
+ comp:{t:"“Sem queijo”: duas famílias de palavras",rows:{en:"<i>No cheese</i> — <i>cheese</i>, do latim <i>caseus</i>",es:"<i>Sin queso</i> — <i>caseus</i>",it:"<i>Senza formaggio</i> — de <i>forma</i>, a fôrma",fr:"<i>Sans fromage</i> — de <i>forma</i>, a fôrma",de:"<i>Ohne Käse</i> — <i>caseus</i>"}},
+ cur:["Todas as palavras para queijo vêm do latim, por <b>dois caminhos</b>: <i>caseus</i> (queijo, queso, cheese, Käse) ou <i>formaticus</i>, “feito na fôrma” (formaggio, fromage).","<b>Alergia</b> é uma palavra recente: foi criada em 1906 pelo pediatra austríaco Clemens von Pirquet, do grego <i>allos</i> (outro) + <i>ergon</i> (ação).","O alemão <b>bitte</b> serve para tudo: pedir (“por favor”), responder a um obrigado (“de nada”) e pedir para repetir (“como?”).","Em inglês, <b>cheese</b> é o que se diz para sorrir nas fotos — talvez a única situação em que o José aceite queijo."],
+ tr:[{q:"Transforme em <b>afirmativa</b>",pt:"É uma alergia.",a:{en:["It's an allergy.","It is an allergy."],es:["Es una alergia.","Es alergia."],it:["È un'allergia."],fr:["C'est une allergie."],de:["Das ist eine Allergie.","Es ist eine Allergie."]}},
+     {q:"Com o sujeito <b>nós</b>, negando",pt:"Nós não comemos queijo.",a:{en:["We don't eat cheese.","We do not eat cheese."],es:["No comemos queso.","Nosotros no comemos queso."],it:["Non mangiamo formaggio.","Non mangiamo il formaggio.","Noi non mangiamo formaggio."],fr:["Nous ne mangeons pas de fromage.","On ne mange pas de fromage."],de:["Wir essen keinen Käse."]}}]
+}
+};
+if(window.PDATA)Object.keys(window.PDATA).forEach(k=>{if(!P[k])P[k]=window.PDATA[k]});
+const READY=Object.keys(P).map(Number).sort((a,b)=>a-b);
+
+const TOPICS=[
+["pessoas","Os sujeitos: eu, você, ele, nós, vocês, eles","Em português, espanhol e italiano o sujeito pode sumir, porque a terminação do verbo já diz quem é: <i>falo, hablo, parlo</i>. Em inglês, francês e alemão ele é obrigatório: <i>I speak, je parle, ich spreche</i>.",{en:"I, you, he/she, we, you, they — um “you” só",es:"yo, tú/usted, él/ella, nosotros, vosotros/ustedes, ellos",it:"io, tu/Lei, lui/lei, noi, voi, loro",fr:"je, tu/vous, il/elle, nous (ou on), vous, ils/elles",de:"ich, du/Sie, er/sie/es, wir, ihr/Sie, sie"},[1,8,9,20,23,28,34,35,38,44,48,60,66,67,71,77,80,88,89]],
+["formal","Você × o senhor","Quatro das cinco línguas têm um tratamento formal gramatical, que muda o verbo e os pronomes. Para um adulto falando com desconhecidos, é a escolha mais segura.",{en:"you — igual para todos",es:"usted (3ª pessoa): ¿cómo está usted?",it:"Lei (3ª pessoa, feminino!): come sta?",fr:"vous (2ª do plural): comment allez-vous ?",de:"Sie (3ª do plural, com maiúscula): wie geht es Ihnen?"},[1,3,40,76,81,98]],
+["presente","Presente","O tempo das verdades gerais, dos hábitos e do agora. Em inglês, o presente simples serve para hábitos (<i>I play piano</i>); para o que acontece neste instante, usa-se o contínuo.",{en:"I play · he play<b>s</b> (o -s da 3ª pessoa)",es:"toco, tocas, toca, tocamos…",it:"suono, suoni, suona, suoniamo…",fr:"je joue, tu joues, il joue — escrita diferente, mesmo som",de:"ich spiele, du spielst, er spielt…"},[1,21,24,26,33,35,42,44,51,52]],
+["continuo","Estar + gerúndio","“Estou aprendendo.” Inglês, espanhol e italiano têm essa forma; francês e alemão quase sempre usam o presente simples.",{en:"I am learning",es:"estoy aprendiendo",it:"sto imparando",fr:"j'apprends (ou je suis en train d'apprendre)",de:"ich lerne (gerade)"},[2,8,15,28]],
+["perfeito","Passado: o que aconteceu","Para ações concluídas. O francês, o italiano e o alemão falados usam um tempo composto (“tenho dormido”) onde nós usamos o pretérito perfeito.",{en:"I slept · I have slept",es:"dormí · he dormido",it:"ho dormito",fr:"j'ai dormi",de:"ich habe geschlafen"},[14,20,30,48,70,77]],
+["imperfeito","Passado: como era","Para descrever cenários, hábitos do passado e ações em andamento. O inglês não tem um imperfeito próprio e usa <i>was …-ing</i> ou <i>used to</i>.",{en:"I was reading · I used to read",es:"leía · estaba",it:"leggevo · era",fr:"je lisais · était",de:"ich las · war (o alemão não distingue)"},[19,32,34,36,73,95]],
+["mqp","Mais-que-perfeito: “tinha feito”","O passado do passado: algo que aconteceu antes de outro momento passado.",{en:"I had forgotten",es:"había olvidado",it:"avevo dimenticato",fr:"j'avais oublié",de:"ich hatte vergessen"},[62,90]],
+["recente","Passado recente: “acabei de”","Cada língua tem uma fórmula própria para o que acabou de acontecer.",{en:"I have just woken up",es:"acabo de despertarme",it:"mi sono appena svegliato",fr:"je viens de me réveiller (“venho de”)",de:"ich bin gerade aufgewacht"},[16]],
+["duracao","Há quanto tempo: faz, há, desde","“Faz três anos que…”, “há muitos anos”: cinco soluções diferentes, e uma das partes mais traiçoeiras para quem estuda várias línguas ao mesmo tempo.",{en:"for three years · three years ago",es:"hace tres años",it:"da tre anni · tre anni fa",fr:"depuis trois ans · il y a trois ans",de:"seit drei Jahren · vor drei Jahren"},[18,73,80]],
+["futuro","Futuro: “vou fazer”","Como no português, quase todas preferem “ir + verbo” na fala. O italiano e o alemão usam muito o próprio presente para falar do futuro.",{en:"I'm going to travel · I will travel",es:"voy a viajar · viajaré",it:"viaggerò (ou o presente)",fr:"je vais voyager · je voyagerai",de:"ich werde reisen (ou o presente)"},[10,13,37,59,60,67,83]],
+["futperf","Futuro perfeito: “terei feito”","Algo que estará concluído num momento futuro.",{en:"I will have learned",es:"habré aprendido",it:"avrò imparato",fr:"j'aurai appris",de:"ich werde gelernt haben"},[100]],
+["condicional","Condicional: “gostaria”, “poderia”","Serve para hipóteses e, principalmente, para pedir com educação.",{en:"I would like · could you",es:"me gustaría · podría",it:"vorrei · potrebbe",fr:"je voudrais · pourriez-vous",de:"ich hätte gern · könnten Sie"},[3,7,29,53,69,82,88]],
+["hipotese","Hipóteses: “se eu pudesse…”","“Se” + subjuntivo passado, e o resultado no condicional. Nas línguas latinas a estrutura é praticamente a mesma.",{en:"If I could, I would…",es:"Si pudiera, elegiría…",it:"Se potessi, sceglierei…",fr:"Si je pouvais, je choisirais… (nunca condicional depois de “si”)",de:"Wenn ich könnte, würde ich…"},[7,29,47,88]],
+["subjuntivo","Subjuntivo","O modo da dúvida, do desejo e da opinião. Forte no espanhol, no italiano e no francês; quase desaparecido no inglês; no alemão existe com outro uso.",{en:"quase só em “if I were”",es:"espero que se resuelva",it:"spero che si risolva · penso che sia",fr:"il faut que tu viennes · bien que",de:"Konjunktiv: wäre, hätte"},[24,28,50,66,68,74]],
+["futsubj","“Quando eu terminar”: o futuro do subjuntivo","Um tempo que <b>só o português</b> ainda usa no dia a dia. As outras línguas colocam outro tempo no lugar — às vezes o próprio futuro.",{en:"when I finish",es:"cuando termine",it:"quando finirò (futuro!)",fr:"quand je finirai (futuro!)",de:"wenn ich fertig bin"},[10,37,59,79]],
+["imperativo","Imperativo: dar instruções","Ordens, pedidos e direções. A forma muda conforme o tratamento: você, o senhor, vocês.",{en:"Turn right · Don't worry",es:"Gire · No se preocupe",it:"Giri · Non si preoccupi",fr:"Tournez · Ne vous inquiétez pas",de:"Biegen Sie ab · Keine Sorge"},[40,76,86,93]],
+["passiva","Voz passiva","Põe em destaque quem sofre a ação. Ação (“foi encontrada”) e estado (“estava trancada”) se diferenciam em quase todas.",{en:"was found",es:"fue encontrada",it:"è stata trovata · venne trovata",fr:"a été retrouvée",de:"wurde gefunden"},[27,30,36,46,56,85,97]],
+["seimpessoal","Sujeito indeterminado: “aqui se fala”","Quando não importa quem faz a ação. Cada língua tem o seu “se”.",{en:"they · you · one",es:"se habla",it:"si parla",fr:"on parle",de:"man spricht"},[6,36,92]],
+["reflexivos","Verbos reflexivos","Verbos em que o sujeito age sobre si mesmo: chamar-se, preocupar-se, acostumar-se. O inglês usa muito menos.",{en:"quase não existe: I'm getting used to",es:"me llamo · me preocupo",it:"mi chiamo · mi preoccupo",fr:"je m'appelle · je m'inquiète",de:"ich freue mich · ich gewöhne mich"},[1,2,8,43,74,76,80]],
+["serestar","Ser × estar","Português, espanhol e italiano separam o permanente do passageiro. Inglês, francês e alemão usam um verbo só.",{en:"to be",es:"ser · estar — como nós",it:"essere · stare (stare é mais limitado)",fr:"être",de:"sein"},[1,12,14,36,41,45,87]],
+["haver","Existe, há, tem","Para dizer que algo existe, cada língua inventou uma fórmula.",{en:"there is · there are",es:"hay",it:"c'è · ci sono",fr:"il y a",de:"es gibt (“isso dá”)"},[4,22]],
+["gostar","Gostar","Em espanhol e italiano a lógica se inverte: a coisa é que “agrada a mim”.",{en:"I like · I love",es:"me gusta (“me agrada”)",it:"mi piace",fr:"j'aime · j'adore",de:"ich mag · es gefällt mir"},[15,31]],
+["comparacao","Comparações","Mais que, tão… quanto, quanto mais… mais.",{en:"more than · as good as · the more… the more",es:"más que · tan bien como",it:"più di · così bene come",fr:"plus que · aussi bien que",de:"mehr als · so gut wie · je mehr… desto"},[21,22,63,65,91]],
+["negacao","Negação","De uma peça (<i>no</i>, <i>non</i>) a duas peças (<i>ne … pas</i>), passando pelo <i>kein</i> alemão.",{en:"not · don't",es:"no",it:"non",fr:"ne … pas",de:"nicht · kein"},[9,39,52,57,89]],
+["obrigacao","Obrigação: “tenho que”, “preciso”","Como expressar dever e necessidade.",{en:"I have to · I need to",es:"tengo que · necesito",it:"devo · ho bisogno di",fr:"je dois · il faut",de:"ich muss · ich brauche"},[17,25,64]],
+["perguntas","Perguntas","As palavras interrogativas e a ordem das palavras. Inglês e alemão invertem o verbo; o francês tem três jeitos de perguntar.",{en:"What time is it?",es:"¿Qué hora es?",it:"Che ore sono?",fr:"Quelle heure est-il ?",de:"Wie spät ist es?"},[3,11,43,81]],
+["subordinadas","Juntando ideias: quando, que, porque","Orações que dependem de outra. No alemão, elas empurram o verbo para o fim.",{en:"when · that · because",es:"cuando · que · porque",it:"quando · che · perché",fr:"quand · que · parce que",de:"wenn/als · dass · weil + verbo no fim"},[14,19,24,31,33,38,90]],
+["numeros","Números, horas e datas","Os números têm surpresas: o francês diz 80 como “quatro vintes” (<i>quatre-vingts</i>); o alemão diz 21 como “um e vinte” (<i>einundzwanzig</i>).",{en:"seven o'clock",es:"las siete",it:"le sette",fr:"sept heures",de:"sieben Uhr"},[11,17,18,27,55,58,82,85,86,100]],
+["discurso","Discurso indireto","Contar o que alguém disse, ajustando o tempo do verbo.",{en:"He said he would come back",es:"Dijo que volvería",it:"Ha detto che sarebbe tornato",fr:"Il a dit qu'il reviendrait",de:"Er sagte, er würde zurückkommen"},[38]],
+["experiencia","Já, ainda, nunca","Advérbios de experiência e expectativa. Em inglês, eles puxam o <i>present perfect</i>.",{en:"already · not yet · never",es:"ya · todavía no · nunca",it:"già · non ancora · mai",fr:"déjà · pas encore · jamais",de:"schon · noch nicht · nie"},[16,46,57,62,70]],
+["ditados","Ditados e expressões","Os provérbios mostram o parentesco entre as línguas — e as diferenças de humor.",{en:"Better late than never",es:"Más vale tarde que nunca",it:"Meglio tardi che mai",fr:"Mieux vaut tard que jamais",de:"Besser spät als nie"},[47,91,92,93,94,96,97]],
+["artigos","Artigos e gênero","Masculino e feminino nas latinas; três gêneros no alemão; nenhum no inglês. E o gênero nem sempre bate com o português.",{en:"the (sem gênero)",es:"el · la",it:"il, lo · la",fr:"le · la",de:"der · die · das"},[24,36,52]],
+["ordem","A ordem das palavras no alemão","Duas regras resolvem quase tudo: na oração principal, o verbo conjugado é o <b>segundo</b> elemento; na subordinada, vai para o <b>fim</b>. Particípios e infinitivos também vão para o fim.",{de:"Wenn ich Bach höre, habe ich den Eindruck, dass Musik Mathematik ist."},[24,36,52]]
+];
+const TOP=Object.fromEntries(TOPICS.map(t=>[t[0],t]));
+
+const MEDALS=[
+["primeira","Primeira frase","Marcar a primeira frase como estudada",s=>Object.keys(s.studied).length>=1],
+["cinco","Cinco vozes","Ouvir uma frase nas cinco línguas",s=>Object.values(s.heard).some(h=>LANGS.every(l=>h[l.k]))],
+["meta","Meta cumprida","Fazer 50 XP num dia",s=>Object.values(s.days).some(v=>v>=50)],
+["seq3","Em ritmo","3 dias seguidos",s=>streak(s)>=3],
+["seq7","Uma semana","7 dias seguidos",s=>streak(s)>=7],
+["seq30","Um mês inteiro","30 dias seguidos",s=>streak(s)>=30],
+["sherlock","Sherlock","10 acertos no ditado",s=>s.st.dict>=10],
+["ouvido","Ouvido absoluto","15 acertos em “Qual é a língua?”",s=>s.st.lang>=15],
+["arquiteto","Arquiteto","Montar 10 frases",s=>s.st.build>=10],
+["camaleao","Camaleão","10 transformações certas",s=>s.st.trans>=10],
+["elefante","Memória de elefante","50 revisões de cartões",s=>s.st.rev>=50],
+["lacuna","Peça que faltava","10 lacunas certas",s=>s.st.gap>=10],
+["voz","Boa pronúncia","5 frases ditas com 80% ou mais",s=>s.st.fala>=5],
+["maestro","Maestro","Aprender a frase do Bach nas cinco línguas",s=>LANGS.every(l=>box(s,24,l.k)>=3)],
+["antiqueijo","Anti-queijo","Aprender a frase do queijo nas cinco línguas",s=>LANGS.every(l=>box(s,52,l.k)>=3)],
+["xp500","Aprendiz dedicado","Chegar a 500 XP",s=>s.xp>=500],
+["xp2000","Poliglota","Chegar a 2.000 XP",s=>s.xp>=2000],
+["cem","Cem frases","Aprender as 100 frases em uma língua",s=>LANGS.some(l=>learnedCount(s,l.k)>=100)]
+];
+const LEVELS=[[0,"Iniciante"],[200,"Curioso"],[500,"Aprendiz"],[1000,"Viajante"],[2000,"Conversador"],[4000,"Poliglota"],[8000,"Mestre"]];
+const INT=[0,1,2,4,8,16];
+const DAY=864e5;
+
+/* estado */
+const KEY="cem-frases-jose-v1";
+const blank=()=>({xp:0,days:{},studied:{},heard:{},cards:{},st:{dict:0,lang:0,build:0,trans:0,rev:0,gap:0,fala:0},medals:{},cur:1,tl:["en","es","it","fr","de"],topic:"pessoas",updated:0});
+let S=blank();
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(blank(),JSON.parse(raw))}catch(e){}
+S.st=Object.assign(blank().st,S.st);
+let remote=null,saveT=0;
+function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(()=>{if(remote)Promise.resolve().then(()=>remote.set(JSON.parse(JSON.stringify(S)))).catch(()=>{})},1500);checkMedals();renderHead()}
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dkey=t=>{const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function streak(s){let n=0,t=Date.now();if(!s.days[dkey(t)])t-=DAY;while(s.days[dkey(t)]>0){n++;t-=DAY}return n}
+function addXp(n){S.xp+=n;const k=today();S.days[k]=(S.days[k]||0)+n}
+const box=(s,p,l)=>(s.cards[p+"-"+l]||{}).b||0;
+function learnedCount(s,l){return Object.keys(s.studied).filter(p=>box(s,p,l)>=3).length}
+const level=()=>{let r=LEVELS[0],nx=null;for(let i=0;i<LEVELS.length;i++){if(S.xp>=LEVELS[i][0]){r=LEVELS[i];nx=LEVELS[i+1]||null}}return{r,nx}};
+
+/* utilidades */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const themeOf=id=>THEMES[Math.floor((id-1)/10)];
+const ct=c=>typeof c==="string"?c:c[0];
+const isP=t=>/^[,.;:!?]/.test(t);
+function joinC(chs,l){let o="";chs.forEach(c=>{const t=ct(c);if(!o)o=t;else if(isP(t))o+=(l==="fr"&&/^[;:!?]/.test(t)?" ":"")+t;else o+=" "+t});return o}
+const text=(id,l)=>joinC(P[id].L[l].c,l);
+const norm=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g,"'").replace(/[^\p{L}\p{N}' ]+/gu," ").replace(/\s+/g," ").trim();
+const normA=t=>t.toLowerCase().replace(/[’']/g,"'").replace(/[^\p{L}\p{N}' ]+/gu," ").replace(/\s+/g," ").trim();
+function sim(a,b){const x=norm(a).split(" ").filter(Boolean),y=norm(b).split(" ").filter(Boolean);if(!y.length)return 0;const m=Array.from({length:x.length+1},()=>new Array(y.length+1).fill(0));for(let i=1;i<=x.length;i++)for(let j=1;j<=y.length;j++)m[i][j]=x[i-1]===y[j-1]?m[i-1][j-1]+1:Math.max(m[i-1][j],m[i][j-1]);return m[x.length][y.length]/Math.max(y.length,x.length)}
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2800)}
+const ARR={l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>',r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg>'};
+const IC={pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>',stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>',play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>',mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'};
+
+/* voz */
+let ttsCap=null,dict=null,voices=[];
+const loadVoices=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};
+if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function pickVoice(b){const pre=b.slice(0,2).toLowerCase();const c=voices.filter(v=>v.lang.replace("_","-").toLowerCase().startsWith(pre));if(!c.length)return null;const good=v=>/Google|Natural|Neural|Premium|Enhanced|Online/i.test(v.name);return c.find(v=>v.lang.replace("_","-")===b&&good(v))||c.find(good)||c.find(v=>v.lang.replace("_","-")===b)||c[0]}
+function speak(t,l,slow){
+  return new Promise(res=>{
+    const v="speechSynthesis" in window?pickVoice(LN[l]?LN[l].b:"pt-BR"):null;
+    if(v){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=slow?.62:.95;u.onend=u.onerror=()=>res();speechSynthesis.speak(u);return}catch(e){}}
+    if(ttsCap){ttsCap.speak(t,{language:l,rate:slow?.7:1}).then(res,()=>res());return}
+    toast("Este navegador não tem voz para "+(LN[l]?LN[l].n.toLowerCase():"esta língua")+". No Chrome funciona melhor.");res();
+  })
+}
+let playTok=0,playBtn=null;
+function unmark(){if(playBtn){playBtn.innerHTML=playBtn._o;playBtn.classList.remove("playing");playBtn.removeAttribute("aria-pressed");playBtn=null}}
+function markBtn(b){unmark();if(!b)return;playBtn=b;b._o=b.innerHTML;b.classList.add("playing");b.setAttribute("aria-pressed","true");b.innerHTML=b.textContent.trim()?IC.pause.replace("<svg",'<svg width="18" height="18"')+" Pausar":IC.pause}
+function stopAll(){playTok++;try{speechSynthesis.cancel()}catch(e){}if(ttsCap)try{ttsCap.stop()}catch(e){}unmark()}
+async function play(b,seq){
+  if(b&&b.classList.contains("playing")){stopAll();return}
+  stopAll();const tk=playTok;markBtn(b);
+  for(let i=0;i<seq.length;i++){const q=seq[i];if(tk!==playTok)return;await speak(q[0],q[1],q[2]);if(tk!==playTok)return;if(q[3])q[3]();if(i<seq.length-1)await new Promise(r=>setTimeout(r,450))}
+  if(tk===playTok)unmark();
+}
+const sayNow=(t,l,sl)=>play(null,[[t,l,sl]]);
+function heard(id,l){if(!P[id])return;S.heard[id]=S.heard[id]||{};if(!S.heard[id][l]){S.heard[id][l]=1;save()}}
+
+/* microfone (ditado) */
+let micJob=null;
+function startMic(btn,target,l,out,done){
+  if(!dict)return;
+  if(micJob){dict.stop().catch(()=>{});return}
+  micJob={btn,target,l,out,done,acc:"",part:""};
+  stopAll();btn._mo=btn.innerHTML;btn.innerHTML=btn.textContent.trim()?IC.stop.replace("<svg",'<svg width="18" height="18"')+" Parar gravação":IC.stop;btn.title="Parar gravação";btn.classList.add("live");out.textContent="Ouvindo… fale a frase em "+LN[l].n.toLowerCase()+".";
+  dict.start().catch(e=>{out.textContent=e&&e.code==="not_granted"?"O microfone não foi liberado.":"Não consegui abrir o microfone.";btn.classList.remove("live");btn.innerHTML=btn._mo;micJob=null});
+}
+function finishMic(){if(!micJob)return;const j=micJob;micJob=null;j.btn.classList.remove("live");j.btn.innerHTML=j.btn._mo;j.btn.title="";const said=(j.acc+" "+j.part).trim();if(!said){j.out.textContent="Não ouvi nada. Tente de novo, falando perto do microfone.";return}const p=Math.round(sim(said,j.target)*100);j.out.innerHTML="Entendi: <i>"+esc(said)+"</i> — <b>"+p+"%</b> "+(p>=80?"Muito bem!":p>=50?"Quase lá.":"Ouça de novo e repita devagar.");if(p>=80){S.st.fala++;addXp(10);save()}if(j.done)j.done(p)}
+
+/* ---------- APRENDER ---------- */
+function renderList(){
+  const q=norm($("#q").value||"");const curT=Math.floor((S.cur-1)/10);
+  $("#list").innerHTML=THEMES.map((th,ti)=>{
+    const items=LIST.map((t,i)=>({t,id:i+1})).slice(ti*10,ti*10+10).filter(x=>!q||norm(x.t).includes(q));
+    if(!items.length)return"";
+    const nr=items.filter(x=>P[x.id]).length;
+    return'<details'+(ti===curT||q?" open":"")+'><summary>'+esc(th)+'<span>'+(nr?nr+" pronta"+(nr>1?"s":""):"em preparo")+'</span></summary><ol>'+items.map(x=>'<li><button data-go="'+x.id+'" class="'+(P[x.id]?"ready ":"")+(S.studied[x.id]?"done ":"")+(x.id===S.cur?"cur":"")+'"><span class="n">'+x.id+'</span><span>'+esc(x.t)+'</span></button></li>').join("")+'</ol></details>';
+  }).join("")||'<p class="note" style="padding:0 14px">Nada encontrado.</p>';
+}
+function chunkHtml(id,l){
+  let o="";P[id].L[l].c.forEach((c,i)=>{
+    const t=ct(c);const sp=!o?"":isP(t)?(l==="fr"&&/^[;:!?]/.test(t)?" ":""):" ";
+    if(typeof c==="string"||(!c[1]&&!c[2]))o+=sp+esc(t);
+    else o+=sp+'<span class="ch" tabindex="0" data-p="'+id+'" data-l="'+l+'" data-i="'+i+'">'+esc(t)+'</span>';
+  });return o;
+}
+function renderPhrase(){
+  const id=S.cur,d=P[id],el=$("#phrase");
+  const prevR=[...READY].reverse().find(x=>x<id),nextR=READY.find(x=>x>id);
+  const NAV='<button class="navb" data-go="'+(id>1?id-1:1)+'" '+(id<=1?"disabled":"")+'><span class="circ">'+ARR.l+'</span>Anterior</button><button class="btn sm openIdx">'+esc(themeOf(id))+' · frase '+id+' de 100 · ver todas</button><button class="navb" data-go="'+(id<100?id+1:100)+'" '+(id>=100?"disabled":"")+'>Próxima<span class="circ">'+ARR.r+'</span></button>';
+  let h='<div class="kick">'+NAV+'</div>';
+  if(!d){
+    h+='<h2 class="pt solo">'+esc(LIST[id-1])+'</h2><div class="soon"><p>Esta frase ainda vai ser preparada nas cinco línguas, com áudio, explicações e curiosidades. Por enquanto, estas estão prontas para estudar:</p><div class="chips">'+READY.map(r=>'<button class="chip" data-go="'+r+'">'+r+'. '+esc(LIST[r-1].slice(0,42))+'…</button>').join("")+'</div></div>';
+    el.innerHTML=h;return;
+  }
+  const g=d.gram;
+  SHEETS={
+   gram:'<h3>O que esta frase ensina</h3><p class="sub">'+esc(g.t)+'</p>'+g.h+'<div class="scroll"><table class="gt">'+LANGS.map(L=>'<tr style="--c:var(--'+L.k+')"><td>'+L.n+'</td><td>'+g.tbl[L.k]+'</td></tr>').join("")+'</table></div><p class="note">Temas de gramática desta frase:</p><div class="chips">'+d.topics.map(t=>'<button class="chip" data-topic="'+t+'">'+esc(TOP[t][1])+'</button>').join("")+'</div>',
+   comp:'<h3>Comparando as cinco</h3><p class="sub">'+esc(d.comp.t)+'</p><table class="gt">'+LANGS.map(L=>'<tr style="--c:var(--'+L.k+')"><td>'+L.n+'</td><td>'+d.comp.rows[L.k]+'</td></tr>').join("")+'</table>'+(d.comp.foot?'<p class="note">'+d.comp.foot+'</p>':""),
+   cur:'<h3>Curiosidades das palavras</h3><div class="cur"><ul>'+d.cur.map(c=>'<li>'+c+'</li>').join("")+'</ul></div>'
+  };
+  h+='<div class="lp"><div class="lmain"><h2 class="pt">'+esc(LIST[id-1])+'</h2>';
+  h+='<div class="score">'+LANGS.map(L=>{const x=d.L[L.k];return'<div class="row" style="--c:var(--'+L.k+')"><div class="lab">'+L.n+'</div><div class="txt">'+chunkHtml(id,L.k)+'</div><div class="ctl"><button class="ic" data-say="'+L.k+'" aria-label="Ouvir em '+L.n.toLowerCase()+'" title="Ouvir">'+IC.play+'</button><button class="ic slow" data-slow="'+L.k+'" title="Ouvir devagar">Lento</button><button class="ic mic" data-mic="'+L.k+'" aria-label="Falar em '+L.n.toLowerCase()+'" title="Repita a frase e veja quanto o microfone entendeu">'+IC.mic+'</button></div><details class="alts"><summary>Outras formas de dizer</summary><ul>'+x.alts.map(a=>'<li><button data-alt="'+L.k+'" data-t="'+esc(a[0])+'">'+esc(a[0])+'</button> <span>— '+esc(a[1])+'</span></li>').join("")+'</ul></details><div class="micres" id="mr-'+L.k+'"></div></div>'}).join("")+'</div>';
+  h+='<p class="hint">Passe o mouse num trecho para ver o significado; clique para ouvir só ele.</p><div class="kick bottom">'+NAV+'</div></div>';
+  const st=S.studied[id];
+  h+='<aside class="lside"><p class="sideh">Para entender</p>'
+   +'<button class="sb sb-gram" data-sheet="gram"><b>O que esta frase ensina</b><span>'+esc(g.t)+'</span></button>'
+   +'<button class="sb sb-comp" data-sheet="comp"><b>Comparando as cinco</b><span>'+esc(d.comp.t)+'</span></button>'
+   +'<button class="sb sb-cur" data-sheet="cur"><b>Curiosidades das palavras</b><span>'+d.cur.length+' histórias por trás das palavras</span></button>'
+   +'<p class="sideh">Praticar</p>'
+   +'<button class="btn wide" id="all">'+IC.play.replace('<svg','<svg width="18" height="18"')+' Ouvir as cinco em sequência</button>'
+   +(st?'<button class="btn wide done" disabled>Frase estudada</button>':'<button class="btn wide pri" id="mark">Marcar como estudada · +20 XP</button>')
+   +'<button class="btn wide" id="trainThis">Treinar esta frase</button>'
+   +'<p class="note">Ao marcar, a frase entra na sua revisão nas cinco línguas.</p></aside></div>';
+  el.innerHTML=h;
+}
+function go(id){stopAll();closeIdx();closeSheet();S.cur=id;save();renderPhrase();if(location.hash!=="#aprender")location.hash="aprender";window.scrollTo({top:0,behavior:"smooth"})}
+
+/* tooltip */
+const tip=$("#tip");let tipEl=null;
+function showTip(el){const d=P[el.dataset.p].L[el.dataset.l].c[+el.dataset.i];tip.innerHTML='<b>'+esc(d[0])+'</b>'+(d[1]?'<span class="g">literalmente: “'+esc(d[1])+'”</span>':"")+(d[2]||"");tip.classList.add("on");const r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;let x=Math.min(Math.max(8,r.left),innerWidth-tw-8),y=r.bottom+8;if(y+th>innerHeight-8)y=r.top-th-8;tip.style.left=x+"px";tip.style.top=y+"px";if(tipEl)tipEl.classList.remove("hl");tipEl=el;el.classList.add("hl")}
+function hideTip(){tip.classList.remove("on");if(tipEl){tipEl.classList.remove("hl");tipEl=null}}
+document.addEventListener("mouseover",e=>{const c=e.target.closest(".ch");if(c)showTip(c);else if(tipEl&&!e.target.closest("#tip"))hideTip()});
+document.addEventListener("focusin",e=>{const c=e.target.closest(".ch");if(c)showTip(c)});
+document.addEventListener("focusout",e=>{if(e.target.closest(".ch"))hideTip()});
+addEventListener("scroll",hideTip,{passive:true});
+
+/* ---------- TREINAR ---------- */
+const MICON={sessao:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="6.5" fill="currentColor" fill-opacity=".25"/><circle cx="16" cy="16" r="6.5"/><path d="M16 3.5v3M16 25.5v3M3.5 16h3M25.5 16h3M7.2 7.2l2.1 2.1M22.7 22.7l2.1 2.1M7.2 24.8l2.1-2.1M22.7 9.3l2.1-2.1"/><path d="M13.6 17.2c.6.9 1.4 1.3 2.4 1.3s1.8-.4 2.4-1.3"/><circle cx="13.8" cy="14.6" r=".6" fill="currentColor"/><circle cx="18.2" cy="14.6" r=".6" fill="currentColor"/></svg>',flash:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="5" width="16" height="21" rx="3" fill="currentColor" fill-opacity=".18"/><rect x="5" y="8" width="16" height="21" rx="3" fill="var(--bg)"/><rect x="5" y="8" width="16" height="21" rx="3"/><path d="M13 14.5c1.4-1.6 4 .2 0 4-4-3.8-1.4-5.6 0-4z" fill="currentColor"/><path d="M9.5 24h7"/></svg>',flash5:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="8" r="4" fill="currentColor" fill-opacity=".25"/><circle cx="23.6" cy="13.5" r="4" fill="currentColor" fill-opacity=".25"/><circle cx="20.7" cy="22.5" r="4" fill="currentColor" fill-opacity=".25"/><circle cx="11.3" cy="22.5" r="4" fill="currentColor" fill-opacity=".25"/><circle cx="8.4" cy="13.5" r="4" fill="currentColor" fill-opacity=".25"/><circle cx="16" cy="16" r="3.4" fill="currentColor"/></svg>',montar:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10h5a2.5 2.5 0 1 1 5 0h5v5a2.5 2.5 0 1 0 0 5v5H6z" fill="currentColor" fill-opacity=".2"/><path d="M6 10h5a2.5 2.5 0 1 1 5 0h5v5a2.5 2.5 0 1 0 0 5v5H6z"/><path d="M23.5 4.5l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="currentColor"/></svg>',ditado:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18v-3a9 9 0 0 1 18 0v3"/><rect x="5" y="17" width="5.5" height="9" rx="2.5" fill="currentColor" fill-opacity=".25"/><rect x="5" y="17" width="5.5" height="9" rx="2.5"/><rect x="21.5" y="17" width="5.5" height="9" rx="2.5" fill="currentColor" fill-opacity=".25"/><rect x="21.5" y="17" width="5.5" height="9" rx="2.5"/><path d="M14 20l1.5 1.5L18.5 18"/></svg>',lingua:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11" fill="currentColor" fill-opacity=".15"/><circle cx="16" cy="16" r="11"/><path d="M5 16h22M16 5c3.2 3 4.6 6.7 4.6 11S19.2 24 16 27c-3.2-3-4.6-6.7-4.6-11S12.8 8 16 5z"/></svg>',lacuna:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 24.5l1.2-5L20.5 7.2a2.4 2.4 0 0 1 3.4 0l.9.9a2.4 2.4 0 0 1 0 3.4L12.5 23.8z" fill="currentColor" fill-opacity=".2"/><path d="M7 24.5l1.2-5L20.5 7.2a2.4 2.4 0 0 1 3.4 0l.9.9a2.4 2.4 0 0 1 0 3.4L12.5 23.8zM18.5 9.2l4.3 4.3"/><path d="M5 28h6M14 28h3M20 28h7" stroke-dasharray="0"/></svg>',trans:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 26L19 13"/><path d="M17.5 11.5l3 3" stroke-width="3.2"/><path d="M23 4.5l1.1 2.4 2.4 1.1-2.4 1.1L23 11.5l-1.1-2.4-2.4-1.1 2.4-1.1z" fill="currentColor"/><path d="M11 6l.7 1.5 1.5.7-1.5.7L11 10.4l-.7-1.5-1.5-.7 1.5-.7zM25.5 17l.7 1.5 1.5.7-1.5.7-.7 1.5-.7-1.5-1.5-.7 1.5-.7z" fill="currentColor" fill-opacity=".6"/></svg>',fala:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="11.5" y="4" width="9" height="15" rx="4.5" fill="currentColor" fill-opacity=".22"/><rect x="11.5" y="4" width="9" height="15" rx="4.5"/><path d="M7.5 15a8.5 8.5 0 0 0 17 0M16 23.5V28M12 28h8"/><path d="M14 13.5c.6.6 1.2.9 2 .9s1.4-.3 2-.9"/></svg>'};
+const MCOL={sessao:"es",flash:"fr",flash5:"de",montar:"it",ditado:"en",lingua:"fr",lacuna:"es",trans:"de",fala:"it"};
+let T=null,focusP=null,SHEETS={};
+const MODES=[
+["sessao","Sessão do dia","Oito exercícios misturados, com as revisões que estão vencendo. O melhor jeito de começar.",true],
+["flash","Cartões de revisão","Veja a frase em português e lembre-se dela na outra língua. O app decide quando cada cartão volta."],
+["flash5","Rodada 5 em 1","Uma frase em português, e você tenta dizer nas cinco línguas antes de virar o cartão."],
+["montar","Montar a frase","Os trechos vêm embaralhados; coloque-os na ordem certa."],
+["ditado","Ditado","Ouça sem ver o texto e escolha qual frase foi dita."],
+["lingua","Qual é a língua?","Ouça um trecho e diga em que língua ele está. Treina o ouvido para não confundir espanhol e italiano."],
+["lacuna","Complete a lacuna","Falta um trecho na frase: escolha qual é."],
+["trans","Transforme a frase","Mude o sujeito, o tempo ou a voz de uma frase que você já conhece."],
+["fala","Repita em voz alta","Ouça, repita e veja quanto o microfone entendeu. Funciona no Chrome."]
+];
+function pool(){return focusP?[focusP]:READY}
+function tl(){return S.tl.length?S.tl:["en"]}
+function dueCards(){const now=Date.now(),o=[];Object.keys(S.studied).forEach(p=>{if(!P[p])return;tl().forEach(l=>{const c=S.cards[p+"-"+l];if(!c||c.due<=now)o.push([+p,l])})});return focusP?o.filter(x=>x[0]===focusP):o}
+function renderTrainHome(){
+  const due=dueCards().length,ns=Object.keys(S.studied).length;
+  let h='<div class="tbar"><strong>Línguas do treino:</strong>'+LANGS.map(L=>'<button class="chip lang'+(S.tl.includes(L.k)?" on":"")+'" style="--c:var(--'+L.k+')" data-tl="'+L.k+'">'+L.n+'</button>').join("")+(focusP?'<button class="chip on" data-unfocus="1">Só a frase '+focusP+' · tirar filtro</button>':"")+'</div>';
+  h+='<div class="modes">'+MODES.map(m=>{let info="";if(m[0]==="flash"||m[0]==="sessao")info=ns?due+" cartões para revisar":"Marque frases como estudadas para criar cartões";if(m[0]==="flash5")info=ns?ns+" frases estudadas":"Marque frases como estudadas";if(m[0]==="fala")info=dict?"Microfone disponível":"Precisa do Chrome ou do app Claude para computador";return'<button class="mode'+(m[3]?" hero":"")+'" style="--mc:var(--'+MCOL[m[0]]+')" data-mode="'+m[0]+'"><span class="mi">'+MICON[m[0]]+'</span><span class="mt"><b>'+m[1]+'</b><span>'+m[2]+'</span>'+(info?'<em>'+info+'</em>':"")+'</span></button>'}).join("")+'</div>';
+  h+='<p class="note" style="margin-top:16px">'+READY.length+' frases no treino, nas línguas que você escolher acima. Use “Treinar esta frase” na página Aprender para focar numa só.</p>';
+  $("#train").innerHTML=h;
+}
+function gen(kind){
+  const p=rnd(pool()),l=rnd(tl());
+  if(kind==="montar")return{k:"montar",p,l};
+  if(kind==="ditado")return{k:"ditado",p,l};
+  if(kind==="lingua")return{k:"lingua",p,l:rnd(LANGS).k};
+  if(kind==="lacuna"){const cs=P[p].L[l].c.map((c,i)=>[c,i]).filter(x=>typeof x[0]!=="string"&&x[0][0].length>2);return{k:"lacuna",p,l,i:rnd(cs)[1]}}
+  if(kind==="trans"){const it=rnd(P[p].tr);return{k:"trans",p,l,t:it}}
+  if(kind==="fala")return{k:"fala",p,l};
+}
+function startMode(m){
+  let q=[];
+  if(m==="flash"){q=shuf(dueCards()).slice(0,15).map(x=>({k:"flash",p:x[0],l:x[1]}));if(!q.length){T={empty:m};renderEx();return}}
+  else if(m==="flash5"){q=shuf(Object.keys(S.studied).map(Number).filter(p=>P[p]&&(!focusP||p===focusP))).slice(0,8).map(p=>({k:"flash5",p}));if(!q.length){T={empty:m};renderEx();return}}
+  else if(m==="sessao"){q=shuf(dueCards()).slice(0,3).map(x=>({k:"flash",p:x[0],l:x[1]}));const ks=shuf(["montar","ditado","lingua","lacuna","trans","montar","lacuna","trans"]);while(q.length<8)q.push(gen(ks[q.length]||"montar"));q=shuf(q)}
+  else if(m==="fala"){if(!dict){toast("O microfone só funciona no Chrome ou no app Claude para computador.");return}for(let i=0;i<5;i++)q.push(gen("fala"))}
+  else for(let i=0;i<8;i++)q.push(gen(m));
+  T={m,q,i:0,res:[],xp:0,done:false};renderEx();
+}
+function exHead(){return'<div class="exhead"><div class="dots">'+T.q.map((x,i)=>'<i class="'+(T.res[i]===true?"ok":T.res[i]===false?"bad":i===T.i?"now":"")+'"></i>').join("")+'</div><button class="btn sm" data-quit="1">Sair</button></div>'}
+function renderEx(){
+  const tb=$("#train");
+  if(T.empty){tb.innerHTML='<div class="ex"><div class="card"><div class="empty"><b>'+(Object.keys(S.studied).length?"Tudo em dia":"Ainda não há cartões")+'</b>'+(Object.keys(S.studied).length?"Nenhum cartão vence agora. Volte amanhã, ou revise mesmo assim.":"Os cartões nascem quando você marca uma frase como estudada, na área Aprender.")+'</div><div class="acts" style="justify-content:center">'+(Object.keys(S.studied).length?'<button class="btn pri" data-anyway="'+T.empty+'">Revisar mesmo assim</button>':'<button class="btn pri" data-go="'+S.cur+'">Ir para Aprender</button>')+'<button class="btn" data-quit="1">Voltar</button></div></div></div>';return}
+  if(T.i>=T.q.length){const ok=T.res.filter(Boolean).length;tb.innerHTML='<div class="ex">'+exHead()+'<div class="card"><div class="empty"><b>Fim da rodada</b>'+ok+' de '+T.q.length+' certos · +'+T.xp+' XP</div><div class="acts" style="justify-content:center"><button class="btn pri" data-mode="'+T.m+'">Mais uma rodada</button><button class="btn" data-quit="1">Escolher outro treino</button></div></div></div>';save();return}
+  const x=T.q[T.i];let h='<div class="ex">'+exHead();const c=' style="--c:var(--'+(x.l||"ink")+')"';
+  if(x.k==="flash"){h+='<div class="card"'+c+'><p class="q">Como se diz em '+LN[x.l].n.toLowerCase()+'?</p><p class="big">'+esc(LIST[x.p-1])+'</p><div id="back"></div><div class="acts" id="fa"><button class="btn pri" data-reveal="1">Mostrar resposta</button></div></div>'}
+  if(x.k==="flash5"){h+='<div class="card"><p class="q">Tente dizer nas cinco línguas, em voz alta</p><p class="big">'+esc(LIST[x.p-1])+'</p><div id="back"></div><div class="acts" id="fa"><button class="btn pri" data-reveal="1">Mostrar as cinco</button></div></div>'}
+  if(x.k==="montar"){const toks=P[x.p].L[x.l].c.map(ct).filter(t=>!isP(t));let s=shuf(toks.map((t,i)=>i));if(toks.length>2)while(s.every((v,i)=>v===i))s=shuf(s);x.toks=toks;x.order=s;x.pick=[];h+='<div class="card"'+c+'><p class="q">Monte em '+LN[x.l].n.toLowerCase()+'</p><p class="big">'+esc(LIST[x.p-1])+'</p><div class="line" id="line"></div><div class="bank" id="bank">'+s.map(i=>'<button class="tok" data-tok="'+i+'">'+esc(toks[i])+'</button>').join("")+'</div><div class="acts"><button class="btn pri" data-check="montar">Verificar</button><button class="btn" data-clear="1">Limpar</button></div><div id="fb"></div></div>'}
+  if(x.k==="ditado"){const ops=shuf([x.p,...shuf(READY.filter(r=>r!==x.p)).slice(0,3)]);x.ops=ops;h+='<div class="card"'+c+'><p class="q">Ditado em '+LN[x.l].n.toLowerCase()+': qual frase você ouviu?</p><div class="acts" style="margin-top:0"><button class="btn pri" data-replay="0">'+IC.play.replace('<svg','<svg width="18" height="18"')+' Ouvir</button><button class="btn" data-replay="1">Ouvir devagar</button></div><div class="opts">'+ops.map(o=>'<button class="opt" data-pick="'+o+'">'+esc(text(o,x.l))+'</button>').join("")+'</div><div id="fb"></div></div>';setTimeout(()=>say(x),250)}
+  if(x.k==="lingua"){const seg=P[x.p].L[x.l].c.filter(cc=>typeof cc!=="string"&&cc[0].length>4);x.seg=Math.random()<.5&&seg.length?rnd(seg)[0]:text(x.p,x.l);h+='<div class="card"><p class="q">Em que língua é isto?</p><div class="acts" style="margin-top:0"><button class="btn pri" data-replay="0">'+IC.play.replace('<svg','<svg width="18" height="18"')+' Ouvir de novo</button></div><div class="opts langopts">'+LANGS.map(L=>'<button class="opt" style="--c:var(--'+L.k+')" data-pickl="'+L.k+'">'+L.n+'</button>').join("")+'</div><div id="fb"></div></div>';setTimeout(()=>say(x),250)}
+  if(x.k==="lacuna"){const chs=P[x.p].L[x.l].c;const right=chs[x.i][0];const others=[];READY.forEach(r=>P[r].L[x.l].c.forEach(cc=>{if(typeof cc!=="string"&&cc[0].length>2&&cc[0]!==right&&!others.includes(cc[0]))others.push(cc[0])}));x.ops=shuf([right,...shuf(others).slice(0,3)]);x.right=right;const shown=joinC(chs.map((cc,i)=>i===x.i?"_____":cc),x.l);h+='<div class="card"'+c+'><p class="q">Complete em '+LN[x.l].n.toLowerCase()+' · '+esc(LIST[x.p-1])+'</p><p class="tgt">'+esc(shown)+'</p><div class="opts">'+x.ops.map((o,i)=>'<button class="opt" data-gap="'+i+'">'+esc(o)+'</button>').join("")+'</div><div id="fb"></div></div>'}
+  if(x.k==="trans"){h+='<div class="card"'+c+'><p class="q">'+x.t.q+' · em '+LN[x.l].n.toLowerCase()+'</p><p class="note" style="margin:0">Frase original:</p><p class="tgt" style="margin-top:0">'+esc(text(x.p,x.l))+'</p><p class="big" style="margin-top:12px">'+esc(x.t.pt)+'</p><input class="ans" id="ans" autocomplete="off" spellcheck="false" placeholder="Escreva em '+LN[x.l].n.toLowerCase()+'…" aria-label="Sua resposta"><div class="acts"><button class="btn pri" data-check="trans">Verificar</button><button class="btn" data-giveup="1">Ver resposta</button></div><div id="fb"></div></div>'}
+  if(x.k==="fala"){h+='<div class="card"'+c+'><p class="q">Ouça e repita em '+LN[x.l].n.toLowerCase()+'</p><p class="big">'+esc(LIST[x.p-1])+'</p><p class="tgt">'+esc(text(x.p,x.l))+'</p><div class="acts"><button class="btn" data-replay="0">'+IC.play.replace('<svg','<svg width="18" height="18"')+' Ouvir</button><button class="btn" data-replay="1">Devagar</button><button class="btn pri" id="exmic">'+IC.mic.replace('<svg','<svg width="18" height="18"')+' Falar</button></div><p class="note" id="exmr">O reconhecimento de voz é experimental: ele nem sempre identifica a língua certa.</p><div id="fb"></div></div>'}
+  tb.innerHTML=h+'</div>';
+  const inp=$("#ans");if(inp){inp.focus();inp.addEventListener("keydown",e=>{if(e.key==="Enter")check("trans")})}
+}
+function say(x,slow,b){if(x.k==="lingua"){play(b||null,[[x.seg,x.l,slow]]);return}play(b||null,[[text(x.p,x.l),x.l,slow,()=>heard(x.p,x.l)]])}
+function answer(ok,html,xp){const x=T.q[T.i];if(T.res[T.i]!==undefined)return;T.res[T.i]=ok;const g=ok?(xp===undefined?10:xp):0;if(g){addXp(g);T.xp+=g}save();const fb=$("#fb");if(fb)fb.innerHTML='<div class="fb '+(ok?"ok":"bad")+'"><b>'+(ok?"Certo!":"Não foi dessa vez.")+'</b>'+(html||"")+'</div><div class="acts"><button class="btn pri" data-next="1">Próximo</button>'+(x.p?'<button class="btn" data-replay="0">Ouvir de novo</button><button class="btn" data-go="'+x.p+'">Ver explicação</button>':"")+'</div>';const n=document.querySelector("[data-next]");if(n)n.focus();document.querySelectorAll(".dots i")[T.i].className=ok?"ok":"bad"}
+function rateCard(p,l,r){const k=p+"-"+l,c=S.cards[k]||{b:0,due:0};if(r===0){c.b=1;c.due=Date.now()+10*60e3}else if(r===1){c.b=Math.max(1,c.b);c.due=Date.now()+Math.max(.5,INT[c.b]*.5)*DAY}else{c.b=Math.min(5,c.b+1);c.due=Date.now()+INT[c.b]*DAY}S.cards[k]=c}
+function check(kind){
+  const x=T.q[T.i];if(T.res[T.i]!==undefined)return;
+  if(kind==="montar"){const built=x.pick.map(i=>x.toks[i]);const ok=built.join("|")===x.toks.join("|");if(ok){S.st.build++}answer(ok,'<span class="tgt" style="display:block">'+esc(text(x.p,x.l))+'</span>');sayNow(text(x.p,x.l),x.l)}
+  if(kind==="trans"){const v=$("#ans").value;const acc=x.t.a[x.l];const exact=acc.some(a=>normA(a)===normA(v));const loose=!exact&&acc.some(a=>norm(a)===norm(v));const ok=exact||loose;if(ok)S.st.trans++;answer(ok,(loose?"Só faltaram os acentos. ":"")+'Resposta: <span class="tgt" style="display:block">'+esc(acc[0])+'</span>'+(acc.length>1?'<span class="note">Também vale: '+acc.slice(1).map(esc).join(" · ")+'</span>':""));sayNow(acc[0],x.l)}
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,a,.ch");if(!t)return;const ds=t.dataset;
+  if(t.classList.contains("ch")){sayNow(P[ds.p].L[ds.l].c[+ds.i][0],ds.l);showTip(t);return}
+  if(ds.go){go(+ds.go);return}
+  if(ds.say||ds.slow){const l=ds.say||ds.slow;play(t,[[text(S.cur,l),l,!!ds.slow,()=>heard(S.cur,l)]]);return}
+  if(ds.saytext!==undefined){play(t,[[ds.saytext,ds.sl]]);return}
+  if(ds.alt){sayNow(ds.t,ds.alt);return}
+  if(ds.mic){startMic(t,text(S.cur,ds.mic),ds.mic,$("#mr-"+ds.mic));return}
+  if(t.id==="all"){play(t,LANGS.map(L=>[text(S.cur,L.k),L.k,false,()=>heard(S.cur,L.k)]));return}
+  if(t.id==="mark"){S.studied[S.cur]=Date.now();LANGS.forEach(L=>{const k=S.cur+"-"+L.k;if(!S.cards[k])S.cards[k]={b:0,due:0}});addXp(20);save();renderPhrase();toast("Frase "+S.cur+" estudada · +20 XP. Ela já está na sua revisão.");return}
+  if(t.id==="trainThis"){focusP=S.cur;T=null;location.hash="treinar";return}
+  if(ds.topic){S.topic=ds.topic;save();location.hash="gramatica";renderGram();return}
+  if(ds.tl){const k=ds.tl;S.tl=S.tl.includes(k)?S.tl.filter(x=>x!==k):[...S.tl,k];if(!S.tl.length)S.tl=[k];save();renderTrainHome();return}
+  if(ds.unfocus){focusP=null;renderTrainHome();return}
+  if(ds.mode){startMode(ds.mode);return}
+  if(ds.anyway){const studied=Object.keys(S.studied).map(Number).filter(p=>P[p]);let q=[];if(ds.anyway==="flash5")q=shuf(studied).map(p=>({k:"flash5",p}));else{studied.forEach(p=>tl().forEach(l=>q.push({k:"flash",p,l})));q=shuf(q).slice(0,10)}T={m:ds.anyway,q,i:0,res:[],xp:0};renderEx();return}
+  if(ds.quit){T=null;renderTrainHome();return}
+  if(ds.next){T.i++;renderEx();return}
+  if(!T||!T.q)return;const x=T.q[T.i];
+  if(ds.reveal){if(x.k==="flash"){$("#back").innerHTML='<p class="tgt">'+chunkHtml(x.p,x.l)+'</p>';sayNow(text(x.p,x.l),x.l);heard(x.p,x.l);$("#fa").outerHTML='<div class="rate"><button class="btn" data-rate="0">Errei</button><button class="btn" data-rate="1">Lembrei com esforço</button><button class="btn pri" data-rate="2">Lembrei fácil</button></div>'}else{$("#back").innerHTML='<div class="five">'+tl().map(l=>'<div style="--c:var(--'+l+')"><b>'+LN[l].n+'</b><span>'+chunkHtml(x.p,l)+'</span><button class="ic" data-sayx="'+l+'" aria-label="Ouvir">'+IC.play+'</button></div>').join("")+'</div>';$("#fa").outerHTML='<div class="rate"><button class="btn" data-rate="0">Errei a maioria</button><button class="btn" data-rate="1">Acertei algumas</button><button class="btn pri" data-rate="2">Acertei quase todas</button></div>'}return}
+  if(ds.sayx){play(t,[[text(x.p,ds.sayx),ds.sayx,false,()=>heard(x.p,ds.sayx)]]);return}
+  if(ds.rate){const r=+ds.rate;(x.k==="flash"?[x.l]:tl()).forEach(l=>rateCard(x.p,l,r));S.st.rev++;T.res[T.i]=r>0;const g=[2,5,8][r];addXp(g);T.xp+=g;save();T.i++;renderEx();return}
+  if(ds.replay!==undefined){say(x,ds.replay==="1",t);return}
+  if(ds.tok!==undefined&&T.res[T.i]===undefined){x.pick.push(+ds.tok);t.classList.add("used");$("#line").insertAdjacentHTML("beforeend",'<button class="tok" data-untok="'+x.pick.length+'">'+esc(x.toks[+ds.tok])+'</button>');return}
+  if(ds.untok&&T.res[T.i]===undefined){const n=+ds.untok-1;const i=x.pick[n];x.pick.splice(n,1);document.querySelector('[data-tok="'+i+'"]').classList.remove("used");$("#line").innerHTML=x.pick.map((p,j)=>'<button class="tok" data-untok="'+(j+1)+'">'+esc(x.toks[p])+'</button>').join("");return}
+  if(ds.clear&&T.res[T.i]===undefined){x.pick=[];document.querySelectorAll(".tok.used").forEach(b=>b.classList.remove("used"));$("#line").innerHTML="";return}
+  if(ds.check){check(ds.check);return}
+  if(ds.giveup){if(T.res[T.i]===undefined){const acc=x.t.a[x.l];answer(false,'Resposta: <span class="tgt" style="display:block">'+esc(acc[0])+'</span>');sayNow(acc[0],x.l)}return}
+  if(ds.pick&&T.res[T.i]===undefined){const ok=+ds.pick===x.p;t.classList.add(ok?"ok":"bad");document.querySelector('[data-pick="'+x.p+'"]').classList.add("ok");if(ok)S.st.dict++;answer(ok,"");return}
+  if(ds.pickl&&T.res[T.i]===undefined){const ok=ds.pickl===x.l;t.classList.add(ok?"ok":"bad");document.querySelector('[data-pickl="'+x.l+'"]').classList.add("ok");if(ok)S.st.lang++;answer(ok,'Era <b>'+LN[x.l].n.toLowerCase()+'</b>: <i>'+esc(x.seg)+'</i>');return}
+  if(ds.gap!==undefined&&T.res[T.i]===undefined){const ok=x.ops[+ds.gap]===x.right;t.classList.add(ok?"ok":"bad");document.querySelectorAll("[data-gap]").forEach(b=>{if(x.ops[+b.dataset.gap]===x.right)b.classList.add("ok")});if(ok)S.st.gap++;answer(ok,'<span class="tgt" style="display:block">'+esc(text(x.p,x.l))+'</span>');sayNow(text(x.p,x.l),x.l);return}
+  if(t.id==="exmic"){startMic(t,text(x.p,x.l),x.l,$("#exmr"),p=>{answer(p>=80,"",0)});return}
+});
+$("#q").addEventListener("input",renderList);
+function openIdx(){renderList();$("#idx").hidden=false;hideTip();setTimeout(()=>{const c=document.querySelector("#list .cur");if(c)c.scrollIntoView({block:"center"});$("#q").focus()},30)}
+function closeIdx(){$("#idx").hidden=true}
+function openSheet(k){if(!SHEETS[k])return;$("#sheetBody").innerHTML=SHEETS[k];$("#sheet").hidden=false;hideTip();const i=$(".sheet-in");i.scrollTop=0;$("#closeSheet").focus()}
+function closeSheet(){$("#sheet").hidden=true}
+document.addEventListener("click",e=>{if(e.target.closest(".openIdx"))openIdx();else if(e.target.closest("#closeIdx")||e.target.id==="idx")closeIdx()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-sheet]");if(b)openSheet(b.dataset.sheet);else if(e.target.closest("#closeSheet")||e.target.id==="sheet"||e.target.closest("#sheet [data-topic]"))closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeIdx();closeSheet()}if(!$("#idx").hidden||!$("#sheet").hidden||e.target.closest("input"))return;if(location.hash==="#aprender"||!location.hash){if(e.key==="ArrowRight"&&S.cur<100)go(S.cur+1);if(e.key==="ArrowLeft"&&S.cur>1)go(S.cur-1)}});
+
+/* ---------- GRAMÁTICA ---------- */
+function renderGram(){
+  $("#glist").innerHTML=TOPICS.map(t=>'<button class="'+(t[0]===S.topic?"on":"")+'" data-gt="'+t[0]+'">'+esc(t[1])+'<span>'+t[4].length+'</span></button>').join("");
+  const t=TOP[S.topic]||TOPICS[0];
+  $("#gdet").innerHTML='<h2>'+esc(t[1])+'</h2><section class="panel"><h3>O que é</h3><p>'+t[2]+'</p><div class="scroll"><table class="gt">'+LANGS.filter(L=>t[3][L.k]).map(L=>'<tr style="--c:var(--'+L.k+')"><td>'+L.n+'</td><td>'+t[3][L.k]+'</td></tr>').join("")+'</table></div></section><section class="panel"><h3>Onde aparece</h3><p class="sub">'+t[4].length+' frase'+(t[4].length>1?"s":"")+' da lista. As prontas abrem com explicação completa.</p><div class="mine">'+t[4].map(id=>'<button data-go="'+id+'"><span class="note">'+id+'</span><span>'+esc(LIST[id-1])+'</span><span class="note">'+(P[id]?"pronta":"em preparo")+'</span></button>').join("")+'</div></section>';
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-gt]");if(b){S.topic=b.dataset.gt;save();renderGram();if(innerWidth<900)$("#gdet").scrollIntoView({behavior:"smooth"})}});
+
+/* ---------- PROGRESSO ---------- */
+function medalSvg(i,on){const c=on?["var(--en)","var(--es)","var(--it)","var(--fr)","var(--de)"][i%5]:"var(--line)";return'<svg viewBox="0 0 52 52" aria-hidden="true"><path d="M16 2h8l4 14-8 4zM36 2h-8l-4 14 8 4z" fill="'+c+'" opacity=".55"/><circle cx="26" cy="32" r="17" fill="'+c+'"/><circle cx="26" cy="32" r="12.5" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><path d="M26 23.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="var(--bg)"/></svg>'}
+function renderProg(){
+  const {r,nx}=level(),sk=streak(S),td=S.days[today()]||0;
+  const pct=nx?Math.round((S.xp-r[0])/(nx[0]-r[0])*100):100;
+  let days="";for(let i=13;i>=0;i--){const v=S.days[dkey(Date.now()-i*DAY)]||0;days+='<i class="'+(v>=50?"on":v>0?"half":"")+'" title="'+v+' XP"></i>'}
+  let h='<div class="pgrid"><section class="panel"><h3>Nível</h3><div class="big-n">'+r[1]+'</div><div class="bar"><i style="width:'+pct+'%;background:var(--fr)"></i></div><p class="note">'+S.xp+' XP'+(nx?' · faltam '+(nx[0]-S.xp)+' para '+nx[1]:" · nível máximo")+'</p></section><section class="panel"><h3>Sequência</h3><div class="big-n">'+sk+' dia'+(sk===1?"":"s")+'</div><div class="days">'+days+'</div><p class="note">Últimos 14 dias. Quadrado verde: meta de 50 XP cumprida.</p></section><section class="panel"><h3>Hoje</h3><div class="big-n">'+td+' XP</div><div class="bar"><i style="width:'+Math.min(100,td*2)+'%;background:linear-gradient(90deg,var(--en),var(--es),var(--it),var(--fr),var(--de))"></i></div><p class="note">'+(td>=50?"Meta do dia cumprida!":"Faltam "+(50-td)+" XP para a meta do dia.")+'</p></section></div>';
+  h+='<section class="panel"><h3>Frases por língua</h3><p class="sub">Aprendida: o cartão sobreviveu a algumas revisões em dias diferentes. Dominada: chegou à última caixa da revisão.</p>'+LANGS.map(L=>{const a=learnedCount(S,L.k),dm=Object.keys(S.studied).filter(p=>box(S,p,L.k)>=5).length;return'<div class="lrow" style="--c:var(--'+L.k+')"><b>'+L.n+'</b><div class="bar"><i style="width:'+a+'%"></i></div><span>'+a+' de 100 · '+dm+' dominadas</span></div>'}).join("")+'</section>';
+  h+='<section class="panel"><h3>Medalhas</h3><p class="sub">'+Object.keys(S.medals).length+' de '+MEDALS.length+' conquistadas</p><div class="medals">'+MEDALS.map((m,i)=>{const on=!!S.medals[m[0]];return'<div class="medal'+(on?"":" off")+'">'+medalSvg(i,on)+'<div><b>'+m[1]+'</b><small>'+m[2]+'</small></div></div>'}).join("")+'</div></section>';
+  const st=Object.keys(S.studied).map(Number).sort((a,b)=>a-b);
+  h+='<section class="panel"><h3>Minhas frases</h3><p class="legend">Cada bolinha é uma língua; quanto mais cheia, mais firme na memória.</p>'+(st.length?'<div class="mine">'+st.map(id=>'<button data-go="'+id+'"><span class="note">'+id+'</span><span>'+esc(LIST[id-1])+'</span><span class="ld">'+LANGS.map(L=>{const b=box(S,id,L.k);return'<i style="--c:var(--'+L.k+')" class="'+(b>=5?"l5":b>=3?"l3":b>=1?"l1":"")+'" title="'+L.n+'"></i>'}).join("")+'</span></button>').join("")+'</div>':'<div class="empty"><b>Nenhuma frase ainda</b>Comece pela frase 1 e marque como estudada.</div>')+'</section>';
+  $("#prog").innerHTML=h;
+}
+function checkMedals(){MEDALS.forEach(m=>{if(!S.medals[m[0]]&&m[3](S)){S.medals[m[0]]=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}toast("Nova medalha: "+m[1])}})}
+function renderHead(){
+  const {r}=level(),td=S.days[today()]||0,sk=streak(S);
+  const em=Object.entries(S.medals).sort((a,b)=>b[1]-a[1])[0];const mi=em?MEDALS.findIndex(m=>m[0]===em[0]):-1;
+  $("#lastM").innerHTML=mi>=0?medalSvg(mi,true)+'<span>Última medalha conquistada<b>'+MEDALS[mi][1]+'</b></span>':'<span>Última medalha conquistada<b>nenhuma ainda</b></span>';
+  $("#sLine").innerHTML='<b>'+r[1]+'</b> · '+S.xp+' XP · '+sk+(sk===1?' dia seguido':' dias seguidos');
+  $("#gBar").style.width=Math.min(100,td*2)+"%";$("#sGoal").textContent=td>=50?"Meta do dia cumprida":"Meta do dia: "+td+" de 50 XP";
+}
+
+/* rotas */
+const VIEWS=["aprender","treinar","gramatica","progresso"];
+function route(){stopAll();const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"aprender";VIEWS.forEach(n=>$("#v-"+n).classList.toggle("on",n===v));document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});hideTip();if(v==="aprender"){renderPhrase()}if(v==="treinar"){if(T&&(T.q||T.empty))renderEx();else renderTrainHome()}if(v==="gramatica")renderGram();if(v==="progresso")renderProg()}
+addEventListener("hashchange",route);
+renderHead();route();
+
+/* recursos do Claude: voz, microfone e progresso salvo na conta */
+if(window.claude&&window.claude.use){
+  window.claude.use("tts").then(t=>{ttsCap=t}).catch(()=>{});
+  window.claude.use("dictation").then(d=>{if(!d)return;dict=d;document.body.classList.add("has-mic");d.onPartial(({text})=>{if(micJob){micJob.part=text;micJob.out.textContent="Ouvindo: "+text}});d.onFinal(({text})=>{if(micJob){micJob.acc+=" "+text;micJob.part=""}});d.onState(({state})=>{if(state==="idle")finishMic()});if(location.hash==="#treinar"&&!T)renderTrainHome()}).catch(()=>{});
+  Promise.all([window.claude.use("db"),window.claude.use("user")]).then(async([db,user])=>{if(!db||!user)return;const id=await user.id();if(!id)return;const ref=db.collection("data/users/"+id).doc("progresso");try{const r=await Promise.race([ref.get(),new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),10000))]);const d=r&&typeof r.data==="function"?r.data():r;if(d&&d.updated&&d.updated>S.updated){S=Object.assign(blank(),d);S.st=Object.assign(blank().st,S.st);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}renderHead();route()}remote=ref;if(!d||!d.updated||d.updated<S.updated)Promise.resolve().then(()=>ref.set(JSON.parse(JSON.stringify(S)))).catch(()=>{})}catch(e){}}).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
