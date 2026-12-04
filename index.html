@@ -951,7 +951,7 @@ const IC={pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" 
 /* voz */
 let ttsCap=null,dict=null,voices=[];
 const loadVoices=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};
-if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;let vt=0;const vi=setInterval(()=>{if(voices.length||++vt>20)return clearInterval(vi);loadVoices()},500)}
 function pickVoice(b){const pre=b.slice(0,2).toLowerCase();let c=voices.filter(v=>v.lang.replace("_","-").toLowerCase().startsWith(pre));const mono=c.filter(v=>!/multilingual/i.test(v.name));if(mono.length)c=mono;if(!c.length)return null;const good=v=>/Google|Natural|Neural|Premium|Enhanced|Online/i.test(v.name);return c.find(v=>v.lang.replace("_","-")===b&&good(v))||c.find(good)||c.find(v=>v.lang.replace("_","-")===b)||c[0]}
 function speak(t,l,slow){
   return new Promise(res=>{
@@ -960,6 +960,7 @@ function speak(t,l,slow){
     if(!v&&(l==="la"||l==="grc")){if(ttsCap){ttsCap.speak(t,{language:l==="la"?"it":"el",rate:slow?.7:.95}).then(res,()=>res());return}toast(l==="la"?"Para ouvir o latim, instale a voz italiana do Windows (Configurações > Hora e idioma > Fala).":"Para ouvir o grego, instale a voz grega do Windows (Configurações > Hora e idioma > Fala).");res();return}
     if(v){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=slow?.62:.95;u.onend=u.onerror=()=>res();speechSynthesis.speak(u);return}catch(e){}}
     if(ttsCap){ttsCap.speak(t,{language:l,rate:slow?.7:1}).then(res,()=>res());return}
+    if("speechSynthesis" in window&&LN[l]){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=LN[l].b;u.rate=slow?.62:.95;let ok=0;u.onstart=()=>{ok=1};u.onend=()=>res();u.onerror=()=>{if(!ok)toast("Este navegador não conseguiu falar em "+LN[l].n.toLowerCase()+". No Chrome ou no Edge funciona melhor.");res()};speechSynthesis.speak(u);return}catch(e){}}
     toast("Este navegador não tem voz para "+(LN[l]?LN[l].n.toLowerCase():"esta língua")+". No Chrome funciona melhor.");res();
   })
 }
@@ -978,7 +979,26 @@ const sayNow=(t,l,sl)=>play(null,[[t,l,sl]]);
 function heard(id,l){if(!P[id])return;S.heard[id]=S.heard[id]||{};if(!S.heard[id][l]){S.heard[id][l]=1;save()}}
 
 /* microfone (ditado) */
-let micJob=null;
+let micJob=null,micErr="",braveMic=false;
+function webDictation(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+  let rec=null,cbP=()=>{},cbF=()=>{},cbS=()=>{};
+  return{
+    onPartial(f){cbP=f},onFinal(f){cbF=f},onState(f){cbS=f},
+    start(o){return new Promise((ok,no)=>{
+      micErr="";
+      try{
+        rec=new SR();rec.lang=o&&o.language&&LN[o.language]?LN[o.language].b:"pt-BR";rec.interimResults=true;rec.continuous=true;let started=0;
+        rec.onstart=()=>{started=1;cbS({state:"listening"});ok()};
+        rec.onresult=e=>{let fin="",part="";for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin+=r[0].transcript;else part+=r[0].transcript}if(fin.trim())cbF({text:fin.trim()});cbP({text:part})};
+        rec.onerror=e=>{const c=e&&e.error;if(c==="not-allowed"||c==="service-not-allowed"){micErr="O microfone não foi liberado. Clique no cadeado ao lado do endereço e permita o microfone.";if(!started)no({code:"not_granted"})}else if(c==="network"){micErr="O reconhecimento de voz precisa de internet e do serviço do Google. No Chrome ou no Edge funciona."}else if(c==="audio-capture"){micErr="Não encontrei um microfone neste computador."}};
+        rec.onend=()=>{if(!started)no({code:"failed"});cbS({state:"idle"})};
+        rec.start();
+      }catch(e){no({code:"failed"})}
+    })},
+    stop(){try{rec&&rec.stop()}catch(e){}return Promise.resolve()}
+  };
+}
 const MICNL={};
 function startMic(btn,target,l,out,done){
   if(!dict)return;
@@ -989,7 +1009,7 @@ function startMic(btn,target,l,out,done){
   dict.start(ml?{language:ml}:undefined).catch(e=>{const c=e&&e.code;if(micJob)clearInterval(micJob.sil);if(c==="unavailable"&&ml){MICNL[l]=1;out.textContent="O reconhecimento só em "+LN[l].n.toLowerCase()+" não está disponível aqui. Clique de novo para tentar no modo geral.";}else out.textContent=c==="not_granted"?"O microfone não foi liberado.":c==="stopped"?"Gravação interrompida.":"Não consegui abrir o microfone.";btn.classList.remove("live");btn.innerHTML=btn._mo;micJob=null});
 }
 function micLive(){const j=micJob;if(!j)return;j.lastT=Date.now();if((j.acc+j.part).trim())j.heard=true;const tx=j.out.querySelector(".mictx");const ind=j.out.querySelector(".micind");if(ind){ind.classList.add("on","talk");clearTimeout(j.tk);j.tk=setTimeout(()=>ind.classList.remove("talk"),700)}if(tx)tx.innerHTML='<span class="macc">'+esc(j.acc.trim())+'</span> <span class="mpart">'+esc(j.part)+'</span>';const said=(j.acc+" "+j.part).trim();const tw=norm(j.target).split(/\s+/).filter(Boolean).length,sw=norm(said).split(/\s+/).filter(Boolean).length;if(!j.auto&&sw>=tw&&sim(said,j.target)>=.9){j.auto=1;setTimeout(()=>{if(micJob===j)dict.stop().catch(()=>{})},700)}}
-function finishMic(){if(!micJob)return;const j=micJob;micJob=null;clearInterval(j.sil);j.btn.classList.remove("live");j.btn.innerHTML=j.btn._mo;j.btn.title="";const said=(j.acc+" "+j.part).trim();if(!said){j.out.textContent="Não ouvi nada. Tente de novo, falando perto do microfone.";return}const p=Math.round(sim(said,j.target)*100);j.out.innerHTML="Entendi: <i>"+esc(said)+"</i> — <b>"+p+"%</b> "+(p>=80?"Muito bem!":p>=50?"Quase lá.":"Ouça de novo e repita devagar.");if(p>=80){S.st.fala++;addXp(10);save();confettiAt(j.btn)}if(j.done)j.done(p)}
+function finishMic(){if(!micJob)return;const j=micJob;micJob=null;clearInterval(j.sil);j.btn.classList.remove("live");j.btn.innerHTML=j.btn._mo;j.btn.title="";const said=(j.acc+" "+j.part).trim();if(!said){j.out.textContent=micErr||"Não ouvi nada. Tente de novo, falando perto do microfone.";return}const p=Math.round(sim(said,j.target)*100);j.out.innerHTML="Entendi: <i>"+esc(said)+"</i> — <b>"+p+"%</b> "+(p>=80?"Muito bem!":p>=50?"Quase lá.":"Ouça de novo e repita devagar.");if(p>=80){S.st.fala++;addXp(10);save();confettiAt(j.btn)}if(j.done)j.done(p)}
 
 /* ---------- APRENDER ---------- */
 let IDXL="pt";
@@ -1096,7 +1116,7 @@ function onePerPhrase(cards){const seen={},o=[];shuf(cards).forEach(x=>{if(!seen
 function renderTrainHome(){
   const due=dueCards().length,ns=Object.keys(S.studied).length,ra=RA().length;
   let h='<div class="tbar"><strong>Línguas do treino:</strong>'+LANGS.map(L=>'<button class="chip lang'+(S.tl.includes(L.k)?" on":"")+'" style="--c:var(--'+L.k+')" data-tl="'+L.k+'">'+FLAG(L.k)+L.n+'</button>').join("")+(focusP?'<button class="chip on" data-unfocus="1">Só a frase “'+esc(PT(focusP).slice(0,30))+'” · tirar filtro</button>':"")+'</div>';
-  h+='<div class="modes">'+MODES.map(m=>{let info="";if(m[0]==="flash"||m[0]==="sessao")info=ns?due+" cartões para revisar":"Marque frases como estudadas para criar cartões";if(m[0]==="fala")info=dict?"Microfone disponível":"Precisa do Chrome ou do app Claude para computador";const fl=(m[0]==="lingua"?LANGS.map(L=>L.k):tl()).map(FLAG).join("");return'<button class="mode'+(m[3]?" hero":"")+'" style="--mc:var(--'+MCOL[m[0]]+')" data-mode="'+m[0]+'"><span class="mi">'+MICON[m[0]]+'</span><span class="mt"><b>'+m[1]+'</b><span>'+m[2]+'</span>'+(info?'<em>'+info+'</em>':"")+'</span></button>'}).join("")+'</div>';
+  h+='<div class="modes">'+MODES.map(m=>{let info="";if(m[0]==="flash"||m[0]==="sessao")info=ns?due+" cartões para revisar":"Marque frases como estudadas para criar cartões";if(m[0]==="fala")info=dict?"Microfone disponível":braveMic?"O Brave não permite o microfone de voz. Use o Chrome ou o Edge":"Precisa do Chrome, do Edge ou do app Claude";const fl=(m[0]==="lingua"?LANGS.map(L=>L.k):tl()).map(FLAG).join("");return'<button class="mode'+(m[3]?" hero":"")+'" style="--mc:var(--'+MCOL[m[0]]+')" data-mode="'+m[0]+'"><span class="mi">'+MICON[m[0]]+'</span><span class="mt"><b>'+m[1]+'</b><span>'+m[2]+'</span>'+(info?'<em>'+info+'</em>':"")+'</span></button>'}).join("")+'</div>';
   h+='<p class="note" style="margin-top:16px">'+ra+' frases no treino (nível'+(S.unl>1?"s 1 a "+S.unl:" 1")+'), nas línguas que você escolher acima. Use “Treinar esta frase” na página Aprender para focar numa só.</p>';
   $("#train").innerHTML=h;
 }
@@ -1113,7 +1133,7 @@ function startMode(m){
   let q=[];
   if(m==="flash"){q=onePerPhrase(dueCards()).slice(0,10).map(x=>mkFlash(x[0],x[1]));if(!q.length){T={empty:m};renderEx();return}}
   else if(m==="sessao"){q=onePerPhrase(dueCards()).slice(0,3).map(x=>mkFlash(x[0],x[1]));if(!pool().length){T={empty:m};renderEx();return}const ks=shuf(["montar","ditado","traducao","lingua","lacuna","trans","montar","lacuna"]);while(q.length<8)q.push(gen(ks[q.length]||"montar"));q=shuf(q)}
-  else if(m==="fala"){if(!dict){toast("O microfone só funciona no Chrome ou no app Claude para computador.");return}for(let i=0;i<5;i++)q.push(gen("fala"))}
+  else if(m==="fala"){if(!dict){toast(braveMic?"O Brave não permite o microfone de voz. Use o Chrome ou o Edge.":"O microfone só funciona no Chrome, no Edge ou no app Claude.");return}for(let i=0;i<5;i++)q.push(gen("fala"))}
   else{if(!pool().length){T={empty:m};renderEx();return}for(let i=0;i<8;i++)q.push(gen(m))}
   T={m,q,i:0,res:[],xp:0,done:false};renderEx();
 }
@@ -1500,10 +1520,15 @@ addEventListener("hashchange",route);
 if(!PROF.sync){document.body.classList.add("visit");const st=$("#subT");if(st)st.textContent="Modo visitante · o progresso fica só neste navegador";}})();
 renderHead();syncTog();route();
 
+function setDict(d){dict=d;document.body.classList.add("has-mic");d.onPartial(({text})=>{if(micJob){micJob.part=text;micLive()}});d.onFinal(({text})=>{if(micJob){micJob.acc+=" "+text;micJob.part="";micLive()}});d.onState(({state})=>{if(micJob){const ind=micJob.out.querySelector(".micind");if(ind)ind.classList.toggle("on",state==="listening")}if(state==="idle")finishMic()});if(location.hash==="#treinar"&&!T)renderTrainHome()}
 /* recursos do Claude: voz, microfone e progresso salvo na conta */
+if(!(window.claude&&window.claude.use)){
+  const web=()=>{const d=webDictation();if(d)setDict(d)};
+  if(navigator.brave&&navigator.brave.isBrave)navigator.brave.isBrave().then(b=>{if(b){braveMic=true;if(location.hash==="#treinar"&&!T)renderTrainHome()}else web()}).catch(web);else web();
+}
 if(window.claude&&window.claude.use){
   window.claude.use("tts").then(t=>{ttsCap=t}).catch(()=>{});
-  window.claude.use("dictation").then(d=>{if(!d)return;dict=d;document.body.classList.add("has-mic");d.onPartial(({text})=>{if(micJob){micJob.part=text;micLive()}});d.onFinal(({text})=>{if(micJob){micJob.acc+=" "+text;micJob.part="";micLive()}});d.onState(({state})=>{if(micJob){const ind=micJob.out.querySelector(".micind");if(ind)ind.classList.toggle("on",state==="listening")}if(state==="idle")finishMic()});if(location.hash==="#treinar"&&!T)renderTrainHome()}).catch(()=>{});
+  window.claude.use("dictation").then(d=>{if(d)setDict(d)}).catch(()=>{});
   if(PROF.sync)Promise.all([window.claude.use("db"),window.claude.use("user")]).then(async([db,user])=>{if(!db||!user)return;const id=await user.id();if(!id)return;const ref=db.collection("data/users/"+id).doc(PROF.doc);try{const r=await Promise.race([ref.get(),new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),10000))]);const d=r&&typeof r.data==="function"?r.data():r;if(d&&d.updated&&d.updated>S.updated){S=Object.assign(blank(),d);S.st=Object.assign(blank().st,S.st);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}renderHead();route()}remote=ref;if(!d||!d.updated||d.updated<S.updated)Promise.resolve().then(()=>ref.set(JSON.parse(JSON.stringify(S)))).catch(()=>{})}catch(e){}}).catch(()=>{});
 }
 }

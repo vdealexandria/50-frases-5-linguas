@@ -11,7 +11,7 @@ Aplicativo web para aprender 200 frases, em 10 níveis, ao mesmo tempo em **ingl
 - **Temporizador:** relógio ao lado do botão "?", com barra de progresso colorida.
 
 ## Como usar
-Abra o `index.html` no Chrome. Não precisa instalar nada. O progresso fica salvo no próprio navegador. As fotos das histórias vêm do Wikimedia Commons, então precisam de internet.
+Abra o `index.html` no Chrome ou no Edge. Não precisa instalar nada. A voz usa as vozes do computador; o microfone usa o reconhecimento de voz do Chrome ou do Edge (o Brave não oferece esse recurso). O progresso fica salvo no próprio navegador. As fotos das histórias vêm do Wikimedia Commons, então precisam de internet.
 
 ## Arquivos
 - `index.html`: o aplicativo completo.
