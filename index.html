@@ -969,14 +969,14 @@ function webTts(t,code,slow){
   return new Promise(res=>{
     const parts=[];String(t).replace(/\s+/g," ").trim().split(/(?<=[.!?;:])\s+/).forEach(x=>{while(x.length>180){let k=x.lastIndexOf(" ",180);if(k<40)k=180;parts.push(x.slice(0,k));x=x.slice(k).trim()}if(x)parts.push(x)});
     let n=0;
-    const fail=()=>{if(!webTtsErr){webTtsErr=1;toast("Não consegui buscar a voz online. Confira a internet ou use o Chrome ou o Edge.")}res()};
+    const fail=c=>{if(!webTtsErr){webTtsErr=1;toast("Não consegui buscar a voz online"+(c?" (erro "+c+")":"")+". Confira a internet, desligue o escudo do Brave para este site ou use o Chrome ou o Edge.")}res()};
     const next=()=>{
       if(n>=parts.length){webAud=null;res();return}
       try{
         const a=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+encodeURIComponent(code)+"&q="+encodeURIComponent(parts[n++]));
         a.preservesPitch=true;a.playbackRate=slow?.7:1;a._res=res;webAud=a;
-        a.onended=next;a.onerror=()=>{webAud=null;fail()};
-        const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{webAud=null;fail()});
+        a.onended=next;a.onerror=()=>{webAud=null;fail(a.error&&a.error.code)};
+        const pr=a.play();if(pr&&pr.catch)pr.catch(e=>{webAud=null;fail(e&&e.name)});
       }catch(e){fail()}
     };
     next();
