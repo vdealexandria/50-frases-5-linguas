@@ -397,6 +397,15 @@ body.visit .perfil select{background-color:#fff4d6;border-color:#e6c46a}
 .sayph:hover{opacity:.8}
 .hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:start;text-align:left;width:100%;margin-top:6px}
 .himg{margin:0}
+.himg img,.himg svg{cursor:zoom-in}
+#imgPop{z-index:95;background:rgb(20 18 16/.82)}
+#imgPop .lbin{position:relative;max-width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+#imgPop img,#imgPop svg.lbsvg{display:block;max-width:100%;max-height:calc(100vh - 150px);width:auto;height:auto;border-radius:12px;background:#e9dfcc;box-shadow:0 20px 60px rgb(0 0 0/.4)}
+#imgPop svg.lbsvg{width:min(900px,92vw)}
+#imgPop .lbcap{color:#fff;font-size:15px;line-height:1.45;text-align:center;max-width:760px}
+#imgPop .lbcap a{color:#fff;text-decoration:underline}
+#imgPop .lbx{position:absolute;top:-6px;right:-6px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#1f1d1b;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgb(0 0 0/.35)}
+@media(max-width:600px){#imgPop .lbx{top:-10px;right:-4px}}
 .himg svg{display:block;width:100%;height:auto;border-radius:12px}
 .himg figcaption{font-size:13px;color:var(--mute);margin-top:6px}
 .hphr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:-6px}
@@ -527,6 +536,8 @@ body.visit .perfil select{background-color:#fff4d6;border-color:#e6c46a}
 <div id="timPop" class="duvpop" hidden role="dialog" aria-modal="true" aria-label="Temporizador"><div class="duvin timin" id="timBody"></div></div>
 <div id="timDone" class="duvpop celpop" hidden role="dialog" aria-modal="true" aria-label="Tempo cumprido"><div class="duvin celin"><div class="celic">⏰</div><b>Parabéns! Você cumpriu o horário.</b><p>Mais um pouco?</p><div class="acts"><button class="btn pri" id="timMore">Sim, mais um pouco</button><button class="btn" id="timCfg">Configurar</button><button class="btn" id="timEnd">Encerrar</button></div></div></div>
 <button id="helpFab" class="helpfab" data-duv="auto" aria-label="Dúvidas" title="Dúvidas">?</button>
+<div id="imgPop" class="duvpop" hidden role="dialog" aria-modal="true" aria-label="Imagem ampliada"><div class="lbin"><button class="lbx" id="imgX" aria-label="Fechar" title="Fechar">×</button><div id="imgBox"></div><div class="lbcap" id="imgCap"></div></div></div>
+<div id="rstPop" class="duvpop" hidden role="dialog" aria-modal="true" aria-label="Apagar histórico"><div class="duvin celin"><div class="celic">🗑️</div><b>Apagar o histórico do Visitante?</b><p>Todo o progresso feito como visitante será apagado: frases estudadas, pontos, medalhas e níveis. Não dá para desfazer. O progresso do José não muda.</p><div class="acts"><button class="btn pri" id="rstYes">Sim, apagar</button><button class="btn" id="rstNo">Cancelar</button></div></div></div>
 <div id="duvPop" class="duvpop" hidden role="dialog" aria-modal="true" aria-label="Dúvidas"><div class="duvin"><b>Qual é a sua dúvida?</b><p class="note" id="duvCtx"></p><textarea id="duvTx" rows="3" placeholder="Escreva aqui a sua pergunta"></textarea><div class="acts"><a class="duvb" id="duvGo" href="https://www.google.com/search?udm=50" target="_blank" rel="noopener">Perguntar ao Google (modo IA)</a><button class="btn" id="duvX">Cancelar</button></div><p class="note">Abre uma nova página com a resposta da pesquisa do Google em modo IA.</p></div></div>
 <div id="exam" class="idx sheet" hidden><div class="sheet-in exam-in" role="dialog" aria-modal="true" aria-label="Teste de nível"><div id="examBody"></div></div></div>
 <div id="sheet" class="idx sheet" hidden><div class="sheet-in" role="dialog" aria-modal="true"><button class="btn sm backS" id="backSheet" hidden>← Voltar</button><button class="btn sm closeS" id="closeSheet">Fechar</button><div id="sheetBody"></div></div></div>
@@ -1536,8 +1547,46 @@ function renderHead(){
 const VIEWS=["aprender","treinar","gramatica","biblioteca","progresso"];
 function route(){stopAll();hidePick();const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"aprender";VIEWS.forEach(n=>$("#v-"+n).classList.toggle("on",n===v));document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});hideTip();if(v==="aprender"){renderPhrase()}if(v==="treinar"){if(T&&(T.q||T.empty))renderEx();else renderTrainHome()}if(v==="gramatica")renderGram();if(v==="biblioteca"){LIBALL=false;S.libL="pt";renderLib()}$("#vtog").hidden=v!=="aprender";if(v==="progresso")renderProg()}
 addEventListener("hashchange",route);
-(function(){const sel=$("#perfil");if(sel){sel.innerHTML=PROFILES.map(p=>'<option value="'+p.id+'"'+(p.id===PROF.id?' selected':'')+'>'+esc(p.n)+'</option>').join("");sel.addEventListener("change",()=>{const np=PROFILES.find(p=>p.id===sel.value);if(!np||np.id===PROF.id)return;try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(PKEY,np.id)}catch(e){}location.reload()})}
+(function(){const sel=$("#perfil");if(sel){sel.innerHTML=PROFILES.map(p=>'<option value="'+p.id+'"'+(p.id===PROF.id?' selected':'')+'>'+esc(p.n)+'</option>').join("")+'<option value="__reset">🗑 Apagar histórico</option>';sel.addEventListener("change",()=>{if(sel.value==="__reset"){sel.value=PROF.id;$("#rstPop").hidden=false;return}const np=PROFILES.find(p=>p.id===sel.value);if(!np||np.id===PROF.id)return;try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(PKEY,np.id)}catch(e){}location.reload()})}
 if(!PROF.sync){document.body.classList.add("visit");const st=$("#subT");if(st)st.textContent="Modo visitante · o progresso fica só neste navegador";}})();
+(function(){
+  const vk=PROFILES.find(p=>p.id==="visitante").key,rp=$("#rstPop");
+  $("#rstNo").addEventListener("click",()=>{rp.hidden=true});
+  rp.addEventListener("click",e=>{if(e.target===rp)rp.hidden=true});
+  $("#rstYes").addEventListener("click",()=>{
+    rp.hidden=true;
+    try{localStorage.removeItem(vk)}catch(e){}
+    if(PROF.id==="visitante"){S=blank();try{sessionStorage.setItem("cem-frases-apagou","1")}catch(e){}
+      location.reload()}
+    else toast("Histórico do Visitante apagado.");
+  });
+  try{if(sessionStorage.getItem("cem-frases-apagou")){sessionStorage.removeItem("cem-frases-apagou");setTimeout(()=>toast("Histórico do Visitante apagado."),400)}}catch(e){}
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!rp.hidden){rp.hidden=true;e.stopPropagation()}},true);
+  /* imagens históricas ampliadas */
+  const ip=$("#imgPop"),ib=$("#imgBox"),ic=$("#imgCap");
+  const closeImg=()=>{ip.hidden=true;ib.innerHTML="";ic.innerHTML=""};
+  $("#imgX").addEventListener("click",closeImg);
+  ip.addEventListener("click",e=>{if(!e.target.closest("#imgBox,#imgCap,.lbx"))closeImg()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!ip.hidden){closeImg();e.stopPropagation()}},true);
+  document.addEventListener("click",e=>{
+    const el=e.target.closest(".himg img, .himg svg");if(!el||e.target.closest("a"))return;
+    const f=el.closest(".himg");if(!f)return;
+    const usePhoto=f.classList.contains("hasph")&&!f.classList.contains("noimg")&&f.querySelector("img");
+    ib.innerHTML="";ic.innerHTML="";
+    if(usePhoto){
+      const im=f.querySelector("img"),a=f.querySelector("figcaption a");
+      const small=im.currentSrc||im.src,big=small.replace(/width=\d+/,"width=1600");
+      const x=document.createElement("img");x.src=small;x.alt=im.alt||"";x.referrerPolicy="no-referrer";ib.appendChild(x);
+      if(big!==small){const b=new Image();b.referrerPolicy="no-referrer";b.onload=()=>{if(x.isConnected)x.src=big};b.src=big}
+      ic.innerHTML=esc(im.alt||"")+(a?' · <a href="'+esc(a.href)+'" target="_blank" rel="noopener">Wikimedia Commons</a>':"");
+    }else{
+      const sv=f.querySelector("svg");if(!sv)return;
+      const c=sv.cloneNode(true);c.classList.add("lbsvg");ib.appendChild(c);
+      const cd=f.querySelector(".cdr")||f.querySelector("figcaption");ic.textContent=cd?cd.textContent:(sv.getAttribute("aria-label")||"");
+    }
+    ip.hidden=false;
+  });
+})();
 renderHead();syncTog();route();
 
 function setDict(d){dict=d;document.body.classList.add("has-mic");d.onPartial(({text})=>{if(micJob){micJob.part=text;micLive()}});d.onFinal(({text})=>{if(micJob){micJob.acc+=" "+text;micJob.part="";micLive()}});d.onState(({state})=>{if(micJob){const ind=micJob.out.querySelector(".micind");if(ind)ind.classList.toggle("on",state==="listening")}if(state==="idle")finishMic()});if(location.hash==="#treinar"&&!T)renderTrainHome()}
