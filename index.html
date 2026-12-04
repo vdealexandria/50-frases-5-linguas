@@ -1051,7 +1051,7 @@ function renderList(){
   $("#q").placeholder=il==="pt"?"Buscar entre as 200 frases…":"Buscar em "+LN[il].n.toLowerCase()+" (ou em português)…";
   for(let n=1;n<=NLEV;n++){
     const ids=levIds(n).filter(id=>!q||norm(idxTxt(id,il)).includes(q)||norm(PT(id)).includes(q));if(!ids.length)continue;const lk=n>S.unl;
-    h+='<details'+(n===cl||q?" open":"")+(lk?' class="lk"':'')+'><summary>'+(lk?"🔒 ":"")+'Nível '+n+' · '+esc(LEVNAME[n])+'<span>'+(lk?"bloqueado":levelPct(n)+"% firme")+'</span></summary><ol>'+ids.map(id=>'<li><button '+(lk?"disabled ":'data-go="'+id+'" ')+'class="'+(P[id]?"ready ":"")+(S.studied[id]?"done ":"")+(id===S.cur?"cur":"")+'"><span class="n">'+numOf(id)+'</span><span'+(il!=="pt"&&P[id]?' lang="'+il+'"':'')+'>'+esc(idxTxt(id,il))+(P[id]?"":' <small class="note">(em preparo)</small>')+'</span></button></li>').join("")+'</ol></details>';
+    const vis=lk&&PROF.id==="visitante";h+='<details'+(n===cl||q?" open":"")+(lk?' class="lk"':'')+'><summary'+(vis?' data-unlock="'+n+'" title="Clique para desbloquear este nível"':'')+'>'+(lk?"🔒 ":"")+'Nível '+n+' · '+esc(LEVNAME[n])+'<span>'+(vis?"clique para desbloquear":lk?"bloqueado":levelPct(n)+"% firme")+'</span></summary><ol>'+ids.map(id=>'<li><button '+(lk?"disabled ":'data-go="'+id+'" ')+'class="'+(P[id]?"ready ":"")+(S.studied[id]?"done ":"")+(id===S.cur?"cur":"")+'"><span class="n">'+numOf(id)+'</span><span'+(il!=="pt"&&P[id]?' lang="'+il+'"':'')+'>'+esc(idxTxt(id,il))+(P[id]?"":' <small class="note">(em preparo)</small>')+'</span></button></li>').join("")+'</ol></details>';
   }
   $("#list").innerHTML=h||'<p class="note" style="padding:0 14px">Nada encontrado.</p>';
 }
@@ -1569,6 +1569,8 @@ if(!PROF.sync){document.body.classList.add("visit");const st=$("#subT");if(st)st
   ip.addEventListener("click",e=>{if(!e.target.closest("#imgBox,#imgCap,.lbx"))closeImg()});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!ip.hidden){closeImg();e.stopPropagation()}},true);
   document.addEventListener("click",e=>{
+    const us=e.target.closest("summary[data-unlock]");
+    if(us&&PROF.id==="visitante"){e.preventDefault();const n=+us.dataset.unlock;if(n>S.unl){S.unl=n;save();renderList();const d=[...document.querySelectorAll("#list details")].find(x=>x.querySelector("summary").textContent.includes("Nível "+n+" ·"));if(d)d.open=true;toast("Nível "+n+" desbloqueado.");if(typeof renderHead==="function")renderHead()}return}
     const el=e.target.closest(".himg img, .himg svg");if(!el||e.target.closest("a"))return;
     const f=el.closest(".himg");if(!f)return;
     const usePhoto=f.classList.contains("hasph")&&!f.classList.contains("noimg")&&f.querySelector("img");
