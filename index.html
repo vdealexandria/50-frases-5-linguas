@@ -960,8 +960,8 @@ function speak(t,l,slow){
     if(!v&&(l==="la"||l==="grc")){if(ttsCap){ttsCap.speak(t,{language:l==="la"?"it":"el",rate:slow?.7:.95}).then(res,()=>res());return}toast(l==="la"?"Para ouvir o latim, instale a voz italiana do Windows (Configurações > Hora e idioma > Fala).":"Para ouvir o grego, instale a voz grega do Windows (Configurações > Hora e idioma > Fala).");res();return}
     if(v){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=slow?.62:.95;u.onend=u.onerror=()=>res();speechSynthesis.speak(u);return}catch(e){}}
     if(ttsCap){ttsCap.speak(t,{language:l,rate:slow?.7:1}).then(res,()=>res());return}
-    if("speechSynthesis" in window&&LN[l]){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=LN[l].b;u.rate=slow?.62:.95;let ok=0;u.onstart=()=>{ok=1};u.onend=()=>res();u.onerror=()=>{if(!ok)toast("Este navegador não conseguiu falar em "+LN[l].n.toLowerCase()+". No Chrome ou no Edge funciona melhor.");res()};speechSynthesis.speak(u);return}catch(e){}}
-    toast("Este navegador não tem voz para "+(LN[l]?LN[l].n.toLowerCase():"esta língua")+". No Chrome funciona melhor.");res();
+    if("speechSynthesis" in window&&LN[l]&&!voices.length){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=LN[l].b;u.rate=slow?.62:.95;let ok=0;u.onstart=()=>{ok=1};u.onend=()=>res();u.onerror=()=>{if(!ok)toast("Este navegador não conseguiu falar em "+LN[l].n.toLowerCase()+". No Chrome ou no Edge funciona melhor.");res()};speechSynthesis.speak(u);return}catch(e){}}
+    toast("Este navegador não tem voz para "+(LN[l]?LN[l].n.toLowerCase():"esta língua")+". Use o Chrome ou o Edge, ou instale a voz no Windows.");res();
   })
 }
 function monoGr(t){return String(t).normalize("NFD").replace(/[\u0313\u0314\u0345\u0306\u0304]/g,"").replace(/[\u0300\u0342]/g,"\u0301").replace(/ʹ/g,"").normalize("NFC")}
