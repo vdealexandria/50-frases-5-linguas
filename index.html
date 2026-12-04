@@ -957,18 +957,36 @@ function speak(t,l,slow){
   return new Promise(res=>{
     const v="speechSynthesis" in window?((l==="la"||l==="grc")?ancVoice(l):pickVoice(LN[l]?LN[l].b:"pt-BR")):null;
     if(l==="grc")t=monoGr(t);
-    if(!v&&(l==="la"||l==="grc")){if(ttsCap){ttsCap.speak(t,{language:l==="la"?"it":"el",rate:slow?.7:.95}).then(res,()=>res());return}toast(l==="la"?"Para ouvir o latim, instale a voz italiana do Windows (Configurações > Hora e idioma > Fala).":"Para ouvir o grego, instale a voz grega do Windows (Configurações > Hora e idioma > Fala).");res();return}
+    if(!v&&(l==="la"||l==="grc")){if(ttsCap){ttsCap.speak(t,{language:l==="la"?"it":"el",rate:slow?.7:.95}).then(res,()=>res());return}webTts(t,l==="la"?"it":"el",slow).then(res);return}
     if(v){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=slow?.62:.95;u.onend=u.onerror=()=>res();speechSynthesis.speak(u);return}catch(e){}}
     if(ttsCap){ttsCap.speak(t,{language:l,rate:slow?.7:1}).then(res,()=>res());return}
-    if("speechSynthesis" in window&&LN[l]&&!voices.length){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=LN[l].b;u.rate=slow?.62:.95;let ok=0;u.onstart=()=>{ok=1};u.onend=()=>res();u.onerror=()=>{if(!ok)toast("Este navegador não conseguiu falar em "+LN[l].n.toLowerCase()+". No Chrome ou no Edge funciona melhor.");res()};speechSynthesis.speak(u);return}catch(e){}}
+    if(LN[l]){webTts(t,l,slow).then(res);return}
     toast("Este navegador não tem voz para "+(LN[l]?LN[l].n.toLowerCase():"esta língua")+". Use o Chrome ou o Edge, ou instale a voz no Windows.");res();
+  })
+}
+let webAud=null,webTtsErr=0;
+function webTts(t,code,slow){
+  return new Promise(res=>{
+    const parts=[];String(t).replace(/\s+/g," ").trim().split(/(?<=[.!?;:])\s+/).forEach(x=>{while(x.length>180){let k=x.lastIndexOf(" ",180);if(k<40)k=180;parts.push(x.slice(0,k));x=x.slice(k).trim()}if(x)parts.push(x)});
+    let n=0;
+    const fail=()=>{if(!webTtsErr){webTtsErr=1;toast("Não consegui buscar a voz online. Confira a internet ou use o Chrome ou o Edge.")}res()};
+    const next=()=>{
+      if(n>=parts.length){webAud=null;res();return}
+      try{
+        const a=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+encodeURIComponent(code)+"&q="+encodeURIComponent(parts[n++]));
+        a.preservesPitch=true;a.playbackRate=slow?.7:1;a._res=res;webAud=a;
+        a.onended=next;a.onerror=()=>{webAud=null;fail()};
+        const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{webAud=null;fail()});
+      }catch(e){fail()}
+    };
+    next();
   })
 }
 function monoGr(t){return String(t).normalize("NFD").replace(/[\u0313\u0314\u0345\u0306\u0304]/g,"").replace(/[\u0300\u0342]/g,"\u0301").replace(/ʹ/g,"").normalize("NFC")}
 let playTok=0,playBtn=null;
 function unmark(){if(playBtn){playBtn.innerHTML=playBtn._o;playBtn.classList.remove("playing");playBtn.removeAttribute("aria-pressed");playBtn=null}}
 function markBtn(b){unmark();if(!b)return;playBtn=b;b._o=b.innerHTML;b.classList.add("playing");b.setAttribute("aria-pressed","true");b.innerHTML=b.textContent.trim()?IC.pause.replace("<svg",'<svg width="18" height="18"')+" Pausar":IC.pause}
-function stopAll(){playTok++;try{speechSynthesis.cancel()}catch(e){}if(ttsCap)try{ttsCap.stop()}catch(e){}unmark()}
+function stopAll(){playTok++;try{speechSynthesis.cancel()}catch(e){}if(webAud){const a=webAud;webAud=null;a.onended=a.onerror=null;try{a.pause()}catch(e){}if(a._res)a._res()}if(ttsCap)try{ttsCap.stop()}catch(e){}unmark()}
 async function play(b,seq,gap){
   if(b&&b.classList.contains("playing")){stopAll();return}
   stopAll();const tk=playTok;markBtn(b);
