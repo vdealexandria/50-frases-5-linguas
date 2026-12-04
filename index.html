@@ -812,7 +812,8 @@ if(window.CONC){const mp={},out=[];window.CONC.forEach(c=>{const k=c.pt+"|"+c.c;
 const READY=ORDER.filter(id=>P[id]);
 const avail=id=>levelOf(id)<=S.unl;
 const RA=()=>READY.filter(avail);
-const DIS=()=>{const a=RA();return a.length>=4?a:READY};
+const STU=()=>RA().filter(p=>S.studied[p]);
+const DIS=()=>{const st=STU();if(st.length>=4)return st;const a=RA();return a.length>=4?a:READY};
 function levelPct(n,s){s=s||S;const ids=levIds(n),ls=s.tl&&s.tl.length?s.tl:["en"];let ok=0;ids.forEach(id=>ls.forEach(l=>{if(box(s,id,l)>=3)ok++}));return Math.round(ok/(ids.length*ls.length)*100)}
 function checkUnlock(){while(S.unl<NLEV&&levelPct(S.unl)>=UNLOCK){S.unl++;const n=S.unl;setTimeout(()=>{toast("Nível "+n+" desbloqueado! 20 frases novas esperando por você.");confetti(0,0,true)},400)}}
 
@@ -1126,17 +1127,17 @@ const MODES=[
 ["trans","Transforme a frase","Mude o sujeito, o tempo ou a pessoa de uma frase que você já conhece."],
 ["fala","Repita em voz alta","Ouça, repita e veja quanto o microfone entendeu. Funciona no Chrome."]
 ];
-function pool(){return focusP?[focusP]:RA()}
+function pool(){return focusP?[focusP]:STU()}
 function tl(){return S.tl.length?S.tl:["en"]}
 function dueCards(){const now=Date.now(),o=[];Object.keys(S.studied).forEach(p=>{p=+p;if(!P[p]||!POS.hasOwnProperty(p)||!avail(p))return;tl().forEach(l=>{const c=S.cards[p+"-"+l];if(!c||c.due<=now)o.push([p,l])})});return focusP?o.filter(x=>x[0]===focusP):o}
 const roundOf=l=>({ls:[l,...tl().filter(k=>k!==l)],i:0});
 const mkFlash=(p,l)=>({k:"flash",p,l,r:roundOf(l)});
 function onePerPhrase(cards){const seen={},o=[];shuf(cards).forEach(x=>{if(!seen[x[0]]){seen[x[0]]=1;o.push(x)}});return o}
 function renderTrainHome(){
-  const due=dueCards().length,ns=Object.keys(S.studied).length,ra=RA().length;
+  const due=dueCards().length,ns=Object.keys(S.studied).length,ra=STU().length;
   let h='<div class="tbar"><strong>Línguas do treino:</strong>'+LANGS.map(L=>'<button class="chip lang'+(S.tl.includes(L.k)?" on":"")+'" style="--c:var(--'+L.k+')" data-tl="'+L.k+'">'+FLAG(L.k)+L.n+'</button>').join("")+(focusP?'<button class="chip on" data-unfocus="1">Só a frase “'+esc(PT(focusP).slice(0,30))+'” · tirar filtro</button>':"")+'</div>';
-  h+='<div class="modes">'+MODES.map(m=>{let info="";if(m[0]==="flash"||m[0]==="sessao")info=ns?due+" cartões para revisar":"Marque frases como estudadas para criar cartões";if(m[0]==="fala")info=dict?"Microfone disponível":braveMic?"O Brave não permite o microfone de voz. Use o Chrome ou o Edge":"Precisa do Chrome, do Edge ou do app Claude";const fl=(m[0]==="lingua"?LANGS.map(L=>L.k):tl()).map(FLAG).join("");return'<button class="mode'+(m[3]?" hero":"")+'" style="--mc:var(--'+MCOL[m[0]]+')" data-mode="'+m[0]+'"><span class="mi">'+MICON[m[0]]+'</span><span class="mt"><b>'+m[1]+'</b><span>'+m[2]+'</span>'+(info?'<em>'+info+'</em>':"")+'</span></button>'}).join("")+'</div>';
-  h+='<p class="note" style="margin-top:16px">'+ra+' frases no treino (nível'+(S.unl>1?"s 1 a "+S.unl:" 1")+'), nas línguas que você escolher acima. Use “Treinar esta frase” na página Aprender para focar numa só.</p>';
+  h+='<div class="modes">'+MODES.map(m=>{let info="";if(m[0]==="flash"||m[0]==="sessao")info=ns?due+" cartões para revisar":"Marque frases como estudadas para criar cartões";if(!ns&&m[0]!=="flash"&&m[0]!=="sessao")info="Marque frases como estudadas para treinar";if(m[0]==="fala"&&ns)info=dict?"Microfone disponível":braveMic?"O Brave não permite o microfone de voz. Use o Chrome ou o Edge":"Precisa do Chrome, do Edge ou do app Claude";const fl=(m[0]==="lingua"?LANGS.map(L=>L.k):tl()).map(FLAG).join("");return'<button class="mode'+(m[3]?" hero":"")+'" style="--mc:var(--'+MCOL[m[0]]+')" data-mode="'+m[0]+'"><span class="mi">'+MICON[m[0]]+'</span><span class="mt"><b>'+m[1]+'</b><span>'+m[2]+'</span>'+(info?'<em>'+info+'</em>':"")+'</span></button>'}).join("")+'</div>';
+  h+='<p class="note" style="margin-top:16px">'+(ra?ra+(ra===1?" frase estudada entra":" frases estudadas entram")+' no treino, nas línguas que você escolher acima. Os exercícios usam só as frases que você marcou como estudadas.':'Os exercícios usam só as frases que você marcou como estudadas. Marque a primeira na área Aprender.')+' Use “Treinar esta frase” na página Aprender para focar numa só.</p>';
   $("#train").innerHTML=h;
 }
 function units(p,l){const ch=P[p].L[l].c.map(c=>ct(c,l)).filter(t=>!isP(t));if(ch.length>=3)return ch;return text(p,l).split(/\s+/).map(w=>w.replace(/^[¡¿«“„"]+|[.,!?;:»”"]+$/g,"")).filter(w=>w&&!isP(w))}
@@ -1152,7 +1153,7 @@ function startMode(m){
   let q=[];
   if(m==="flash"){q=onePerPhrase(dueCards()).slice(0,10).map(x=>mkFlash(x[0],x[1]));if(!q.length){T={empty:m};renderEx();return}}
   else if(m==="sessao"){q=onePerPhrase(dueCards()).slice(0,3).map(x=>mkFlash(x[0],x[1]));if(!pool().length){T={empty:m};renderEx();return}const ks=shuf(["montar","ditado","traducao","lingua","lacuna","trans","montar","lacuna"]);while(q.length<8)q.push(gen(ks[q.length]||"montar"));q=shuf(q)}
-  else if(m==="fala"){if(!dict){toast(braveMic?"O Brave não permite o microfone de voz. Use o Chrome ou o Edge.":"O microfone só funciona no Chrome, no Edge ou no app Claude.");return}for(let i=0;i<5;i++)q.push(gen("fala"))}
+  else if(m==="fala"){if(!dict){toast(braveMic?"O Brave não permite o microfone de voz. Use o Chrome ou o Edge.":"O microfone só funciona no Chrome, no Edge ou no app Claude.");return}if(!pool().length){T={empty:m};renderEx();return}for(let i=0;i<5;i++)q.push(gen("fala"))}
   else{if(!pool().length){T={empty:m};renderEx();return}for(let i=0;i<8;i++)q.push(gen(m))}
   T={m,q,i:0,res:[],xp:0,done:false};renderEx();
 }
@@ -1165,7 +1166,7 @@ function examEnd(ok){const n=T.exam;return'<div class="ex"><div class="card"><di
 function renderEx(){
   const tb=T&&T.exam?$("#examBody"):$("#train");
   if(T.exam){if(T.err>3){tb.innerHTML=examEnd(false);return}if(T.i>=T.q.length){if(!T.passed){T.passed=1;setTimeout(()=>confetti(0,0,true),200);if(S.unl<T.exam)S.unl=T.exam;S.st.exam=(S.st.exam||0)+1;save();renderHead()}tb.innerHTML=examEnd(true);return}}
-  if(T.empty){const has=Object.keys(S.studied).length;tb.innerHTML='<div class="ex"><div class="card"><div class="empty"><b>'+(has?"Tudo em dia":"Ainda não há cartões")+'</b>'+(has?"Nenhum cartão vence agora. Volte amanhã, ou revise mesmo assim.":"Os cartões nascem quando você marca uma frase como estudada, na área Aprender.")+'</div><div class="acts" style="justify-content:center">'+(has?'<button class="btn pri" data-anyway="'+T.empty+'">Revisar mesmo assim</button>':'<button class="btn pri" data-go="'+S.cur+'">Ir para Aprender</button>')+'<button class="btn" data-quit="1">Voltar</button></div></div></div>';return}
+  if(T.empty){const has=Object.keys(S.studied).length;tb.innerHTML='<div class="ex"><div class="card"><div class="empty"><b>'+(has?"Tudo em dia":"Ainda não há frases estudadas")+'</b>'+(has?"Nenhum cartão vence agora. Volte amanhã, ou revise mesmo assim.":"Os exercícios e os cartões usam só as frases que você marca como estudadas, na área Aprender.")+'</div><div class="acts" style="justify-content:center">'+(has?'<button class="btn pri" data-anyway="'+T.empty+'">Revisar mesmo assim</button>':'<button class="btn pri" data-go="'+S.cur+'">Ir para Aprender</button>')+'<button class="btn" data-quit="1">Voltar</button></div></div></div>';return}
   if(T.i>=T.q.length){const ok=T.res.filter(Boolean).length;if(!T.fin){T.fin=1;if(ok/T.q.length>=.7)setTimeout(()=>confetti(0,0,true),200)}tb.innerHTML='<div class="ex">'+exHead()+'<div class="card"><div class="empty"><b>Fim da rodada</b>'+ok+' de '+T.q.length+' certos · +'+T.xp+' XP</div><div class="acts" style="justify-content:center"><button class="btn pri" data-mode="'+T.m+'">Mais uma rodada</button><button class="btn" data-quit="1">Escolher outro treino</button></div></div></div>';save();return}
   const x=T.q[T.i];let h='<div class="ex">'+exHead();const c=' style="--c:var(--'+(x.l||"ink")+')"';const nm=x.l?LN[x.l].n.toLowerCase():"";
   if(x.k==="flash"){h+='<div class="card"'+c+'>'+qline(x,'Como se diz em '+nm+'?')+'<p class="big">'+esc(PT(x.p))+'</p><div id="hintbox"></div><div id="back"></div><div class="acts" id="fa"><button class="btn" data-hint="1">💡 Dicas</button><button class="btn pri" data-reveal="1">Mostrar resposta</button>'+(dict?'<button class="btn" id="fmic">'+ICS(IC.mic)+' Gravar resposta</button>':'')+'</div><p class="note" id="fmr">'+(dict?'Opcional: grave sua resposta e veja quanto o microfone entendeu antes de conferir.':'')+'</p><div id="after"></div></div>'}
